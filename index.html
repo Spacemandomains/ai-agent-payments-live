@@ -109,6 +109,7 @@ button{min-height:44px}
 .tag-test{background:#eff6ff;color:#1d4ed8}
 .tag-monitor{background:#f5f3ff;color:#6d28d9}
 .tag-live{background:var(--green-bg);color:#166534}
+.tag-firstcall{background:#fff7ed;color:#9a3412}
 @keyframes flashIn{0%{background:#fef9c3;border-color:#facc15}100%{background:var(--surface)}}
 @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .payRow.isNew{animation:flashIn 2.4s ease-out,slideDown .45s ease-out}
@@ -196,7 +197,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     </section>
 
     <p class="foot">
-      How to read this: the chart on each card is that agent's daily payments over the last 30 days, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Test and monitoring payments are filtered out — only real payments from outside wallets are shown. Data comes from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) in your browser — no server, no API key, nothing made up. Times are Chicago time.
+      How to read this: the chart on each card is that agent's daily payments over the last 30 days, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Test and monitoring payments are filtered out. Payments tagged <b>FirstCall</b> are purchases made by Wilfred's FirstCall agent — the agent that buys a new service's first call — shown under their own label. Data comes from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) in your browser — no server, no API key, nothing made up. Times are Chicago time.
     </p>
     <p class="credit" style="text-align:center;color:var(--grey2);font-size:13px;margin:26px 0 6px">Created by <b style="color:var(--ink)">Muse</b></p>
   </main>
@@ -224,7 +225,7 @@ var firstLoad=true;
 var loading=false;
 
 var KNOWN={
- "0x570b41091399f04723b20e56a3fda8d77e8d9332":{kind:"test",label:"Test"},
+ "0x570b41091399f04723b20e56a3fda8d77e8d9332":{kind:"firstcall",label:"FirstCall"},
  "0x9dd0bd354d4883b06b176bc7aadff861e91a93c6":{kind:"test",label:"Test"},
  "0xc9c7b38c0942914fc8ea12063bc92dcd3b581670":{kind:"monitor",label:"Monitor"},
  "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca":{kind:"monitor",label:"Monitor"}
@@ -397,7 +398,7 @@ function load(){
       var ts=ctx.headTs-(ctx.head-bn)*2; /* Base: ~2s per block */
       return { from:"0x"+l.topics[1].slice(-40), raw:raw, amount:raw/1e6, bn:bn, ts:ts, hash:l.transactionHash, cls:classify("0x"+l.topics[1].slice(-40)) };
     });
-    txs=txs.filter(function(t){ return t.cls.kind==="live"; }); /* public page: Test + Monitor payments are removed entirely */
+    txs=txs.filter(function(t){ return t.cls.kind==="live" || t.cls.kind==="firstcall"; }); /* public page: Test + Monitor payments are removed; FirstCall purchases show under their own FirstCall label */
     var total=0; txs.forEach(function(t){ total+=t.amount; });
     (document.getElementById("heroTotal")||{}).textContent=fmt$(total);
     (document.getElementById("heroCount")||{}).textContent=txs.length+" payment"+(txs.length===1?"":"s")+" received in the last 30 days";
@@ -416,7 +417,7 @@ function load(){
         var isNew=!firstLoad && !seenHashes[t.hash];
         var names=agentNamesFor(t.raw);
         var who=primaryName(t.raw);
-        var label = t.cls.kind==="live" ? '<span class="tag tag-live">Paid</span>' : (t.cls.kind==="test" ? '<span class="tag tag-test">Test</span>' : '<span class="tag tag-monitor">Monitor</span>');
+        var label = t.cls.kind==="firstcall" ? '<span class="tag tag-firstcall">FirstCall</span>' : '<span class="tag tag-live">Paid</span>';
         var detail = names.length>1 ? ' <span style="color:var(--grey2);font-weight:500">('+names.join(" / ")+')</span>' : '';
         return '<div class="payRow'+(isNew?" isNew":"")+'"><span class="pMain">💸 '+who+' just got paid <span class="pAmt">'+fmtAmt(t.amount)+'</span>'+detail+'</span>'+label
           +'<span class="pWhen" title="'+fmtTime(t.ts)+'">'+timeAgo(t.ts)+'</span>'
