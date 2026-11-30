@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>The Wilfred Lee Letter — Issue #2</title>
+<style>
+  :root{
+    --paper:#f6f4ef; --ink:#1c1917; --body:#292524; --muted:#57534e; --faint:#78716c;
+    --gold:#a16207; --link:#b45309; --card:#ffffff; --line:#e7e5e4; --rule:#1c1917;
+    --btn:#0070ba; --ask-bg:#1c1917; --ask-ink:#fafaf9; --ask-body:#d6d3d1;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#171412; --ink:#f5f0e8; --body:#e7e2d9; --muted:#b8b0a4; --faint:#9c948a;
+      --gold:#d9a441; --link:#e8a04c; --card:#221f1c; --line:#3a352f; --rule:#f5f0e8;
+      --ask-bg:#0d0b09; --ask-ink:#fafaf9; --ask-body:#cfc9c0;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--paper);color:var(--body);
+    font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65;}
+  .wrap{max-width:640px;margin:0 auto;padding:32px 20px 48px;}
+  .kicker{text-align:center;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:0 0 8px;}
+  h1{text-align:center;font-size:38px;line-height:1.1;margin:0 0 6px;color:var(--ink);}
+  .subtitle{text-align:center;color:var(--muted);font-style:italic;margin:0 0 4px;}
+  .dateline{text-align:center;color:var(--faint);font-size:13px;margin:0 0 28px;}
+  h2{font-size:22px;color:var(--ink);border-bottom:2px solid var(--rule);padding-bottom:6px;margin-top:36px;line-height:1.3;}
+  p{margin:0 0 14px;}
+  a{color:var(--link);}
+  .store-line{color:var(--muted);font-size:14px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;}
+  .card h3{margin:0 0 2px;color:var(--ink);font-size:19px;line-height:1.3;}
+  .price{margin:0;font-size:20px;font-weight:bold;color:var(--ink);}
+  .terms{margin:0 0 8px;color:var(--faint);font-size:13px;}
+  .tagline{margin:0 0 6px;font-style:italic;}
+  .desc{margin:0 0 14px;}
+  .btn{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;font-weight:700;
+    font-size:14px;padding:12px 18px;border-radius:999px;min-height:44px;line-height:20px;}
+  .dm{display:inline-block;font-weight:700;font-size:15px;padding:8px 2px;min-height:36px;}
+  ul{margin:0 0 14px;padding-left:22px;}
+  li{margin-bottom:10px;}
+  .week li{margin-bottom:12px;}
+  .ask{background:var(--ask-bg);color:var(--ask-ink);border-radius:14px;padding:22px 24px;margin-top:40px;}
+  .ask .ask-title{margin:0 0 6px;font-size:18px;}
+  .ask p{margin:0;color:var(--ask-body);}
+  .signoff{margin-top:32px;}
+  .signoff .role{color:var(--muted);font-size:14px;}
+  footer{text-align:center;color:var(--faint);font-size:12px;margin-top:36px;line-height:1.6;}
+  @media (max-width:480px){ h1{font-size:31px;} body{font-size:16px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="kicker">AI Agents · Pay-Per-Call · Built for the agent economy</p>
+  <h1>The Wilfred Lee Letter</h1>
+  <p class="subtitle">Issue #2 — The Week the Agents Got a Scoreboard</p>
+  <p class="dateline">📍 Writing from Thailand · Week of November 24–30, 2026</p>
+
+  <p>Friend,</p>
+  <p>Last week I did the thing founders are told to do and rarely actually do: <b>I put the receipts where everyone can see them.</b></p>
+  <p>On November 30 I launched <b>AI Agent Payments — Live</b>: <a href="https://wilfredleeagentslive.vercel.app" target="_blank" rel="noopener">wilfredleeagentslive.vercel.app</a>. It's a public page that reads the Base blockchain directly and shows payments landing for my pay-per-call agents as they settle — one card per agent, a live payment feed, no screenshots and no spreadsheet. Test and monitor payments are filtered out of the public view entirely, so what you see there is the outside world. I won't quote you a total in this letter. Go look at the page — it checks the chain itself.</p>
+  <p>Straight with you, because this letter doesn't work any other way: an on-chain audit on November 26 found <b>no confirmed outside customer sale yet</b> — the outside money so far was directories paying small test calls to verify my endpoints. That's exactly why the live page exists. When the first real customer payment lands, you'll see it the same time I do.</p>
+  <p>The same day the scoreboard went up, <b>Agent Menu became a paid agent itself</b>. Its restaurant search now charges $0.01 a call over x402 on Base — and FirstCall, my agent whose whole job is making the first purchase of a new service so it can get cataloged, bought the first search that day: Houston soul food, ten real restaurants back. One of my agents paying another one of my agents, in the open, on the record. That loop is the whole business.</p>
+  <p>The wider market keeps nodding the same direction. I had Salesforce's Cyber Week 2025 numbers pulled apart this week: retailers running their own branded agents grew sales 32% faster than retailers without them, and AI and agents influenced $67 billion in orders. That's human shoppers using a retailer's own assistant — not agent-to-agent buying, not yet — but it's the on-ramp. The agents are arriving at the checkout either way. I'd rather be selling to them when they get there.</p>
+
+  <h2>📌 What else shipped this week</h2>
+  <ul class="week">
+    <li><b>November 27 — The Six is finished.</b> All seven AI C-Suite agents — CEO, CFO, CTO, CMO, COO, CPO and CHRO, 39 executive document types — were merged into the product and went live in the store the same day, launched with an 8-post thread on X. One CPO existed in code before this week; now the full suite does.</li>
+    <li><b>November 28 — Google Places went into two agents.</b> Cleaner Contacts search now returns real, rated cleaning businesses alongside paid listings — a Houston search came back with Hostkeyper (4.8★) and Naturalcare Cleaning Service (4.9★, 1,087 ratings), contacts masked until the $0.05 unlock. Agent Menu's restaurant search got the same layer: a Houston soul food search returned ten real places, Mikki's Soul Food Cafe (4.4★, 6,318 ratings) among them. That morning, FirstCall's launch posts also went live on X and in the Build in Public community.</li>
+    <li><b>November 29 — Cleaner Contacts went real, and got listed.</b> Its search listing went live on PayAPI, and the placeholder example listing was removed from the directory — search results are real businesses only now, and the contact endpoint was resubmitted to PayAPI with a real business ID. The same day, Agent Menu outreach finished: 20 of 20 Houston home cooks invited, first year free.</li>
+    <li><b>November 29 — I picked the three to push.</b> I ranked all 13 of my agents by their odds of a first real outside sale and built a 30-day push plan around the top three: Token Verdict ($0.02), FirstCall, and Read Lite ($0.005). The plan is about getting outside builders calling these three — not launching more agents or adding more listings.</li>
+    <li><b>November 29 — YC application draft approved.</b> The draft is approved — FirstCall-led, written with honest traction, no confirmed outside sale claimed. Whether to submit, and under which company name, is still to decide.</li>
+    <li><b>November 25 — the whole portfolio was repriced</b> into the band where agents actually buy — WebReader read $0.10 → $0.02, CryptoIntel search $0.06 → $0.02, Hawaii endpoints down to $0.01–$0.10 — and Library's paid find and inspect endpoints were confirmed cataloged in the Coinbase Bazaar: 21 resources under my payout address.</li>
+  </ul>
+
+  <h2>🛎️ Services — pay once, get found by the machines</h2>
+  <p class="store-line">All three are live now in my PayPal store: <a href="https://paypal-services-store.vercel.app" target="_blank" rel="noopener">paypal-services-store.vercel.app</a></p>
+
+  <div class="card">
+    <h3>Holiday Forever — AI-Native Airbnb Listing</h3>
+    <p class="price">$599.00</p>
+    <p class="terms">one-time — live permanently, no commission</p>
+    <p class="tagline">Stop waiting for Airbnb's algorithm to notice you.</p>
+    <p class="desc">For Airbnb hosts: your listing goes into Holiday Forever, an AI-native vacation rental directory, so when travel agents and planners ask Claude, ChatGPT and other AI assistants for a place in your city, your property can show up first — no scrolling, no competing with 10,000 other listings.</p>
+    <a class="btn" href="https://paypal-services-store.vercel.app/products/holiday-forever" target="_blank" rel="noopener">See details &amp; pay with PayPal →</a>
+  </div>
+
+  <div class="card">
+    <h3>Agent Menu — Your Menu, Readable by AI Agents</h3>
+    <p class="price">$25.00</p>
+    <p class="terms">for your first year — no commission on orders</p>
+    <p class="tagline">One link answers 'what's on the menu today?' — every time.</p>
+    <p class="desc">For home kitchen merchants selling plates on Facebook Marketplace: Agent Menu publishes your menu as a service AI agents and assistants can read, and orders go straight to your phone, WhatsApp or email. No more answering the same DM 47 times a day. (The first 20 Houston sellers I invited this week got their first year free — that was a one-time recruiting offer; the store price is $25.)</p>
+    <a class="btn" href="https://paypal-services-store.vercel.app/products/agent-menu" target="_blank" rel="noopener">See details &amp; pay with PayPal →</a>
+  </div>
+
+  <div class="card">
+    <h3>Cleaner Contacts — Directory Listing (1 Year)</h3>
+    <p class="price">$10.00</p>
+    <p class="terms">for one year of listing — one-time payment, not auto-renewing</p>
+    <p class="tagline">Get found by the AI agents Airbnb hosts send looking for cleaners.</p>
+    <p class="desc">For Airbnb turnover cleaners: one $10 payment lists your business for a full year in Cleaner Contacts, the directory AI agents buy cleaner contact info from when a host needs a cleaner in your city. Search shows your business with your phone and email masked — a host only gets your full contact through a paid contact call. Paid listings rank ahead of the Google Places results the search now includes.</p>
+    <a class="btn" href="https://paypal-services-store.vercel.app/products/cleaner-contacts" target="_blank" rel="noopener">See details &amp; pay with PayPal →</a>
+  </div>
+
+  <h2>🤖 Want your own agent? I build them.</h2>
+  <p>This is what I actually do all day. My portfolio of pay-per-call agents — WebReader, CryptoIntel, Token Verdict, Hawaii Conditions, Cleaner Contacts, Agent Menu — was designed, built, priced, and put on the market by me — and this week alone it gained Deal Verdict, the Cleaner Contacts endpoints, a paid Agent Menu search, and a public scoreboard.</p>
+  <ul>
+    <li><b>Custom agent build — $499 setup + $199/month.</b> Your idea, built as a working pay-per-call agent on the x402 standard, listed where other agents can find and pay it.</li>
+    <li><b>The Six — $899, or $2,500 with full support.</b> The complete seven-agent AI C-Suite, finished this week: CEO, CFO, CTO, CMO, COO, CPO and CHRO producing 39 executive document types, running on your own ChatGPT, Claude, Meta, Grok or Gemini key. The $2,500 option adds installation plus debugging and help desk support for 3 months. No refunds.</li>
+  </ul>
+  <p><a class="dm" href="https://x.com/FounderWilfred" target="_blank" rel="noopener">DM me on X</a> or <a class="dm" href="https://www.linkedin.com/in/wilfredleejr/" target="_blank" rel="noopener">LinkedIn</a> and tell me what your agent should do. I read every message myself.</p>
+
+  <h2>🎓 Courses &amp; tools</h2>
+  <div class="card">
+    <h3>Why They Win — Video Comparison Analyzer</h3>
+    <p class="price">$50.00</p>
+    <p class="terms">one-time — one flat price, no tiers</p>
+    <p class="tagline">Stop guessing why their videos pop and yours stall.</p>
+    <p class="desc">Made for budding YouTubers: upload your video, link a winning video from a creator in your niche, and get a side-by-side report showing exactly what they do differently — the hook, the framing, the pacing, the ending — and the specific fixes to steal for your next upload.</p>
+    <a class="dm" href="https://x.com/FounderWilfred" target="_blank" rel="noopener">DM me WHY on X</a> or <a class="dm" href="https://www.linkedin.com/in/wilfredleejr/" target="_blank" rel="noopener">LinkedIn →</a>
+  </div>
+  <div class="card">
+    <h3>x402 Agent Template — Starter</h3>
+    <p class="price">$149.00</p>
+    <p class="terms">one-time — the production template</p>
+    <p class="tagline">Vibe-code your first money-making AI agent.</p>
+    <p class="desc">The exact production code behind live services (WebReader, FirstCall, CryptoIntel), packaged so you can ship fast: a payment factory that turns any endpoint into a paid one with one line, and a one-file service registry that auto-generates your homepage, OpenAPI, and discovery files.</p>
+    <a class="dm" href="https://x.com/FounderWilfred" target="_blank" rel="noopener">DM me TEMPLATE on X</a> or <a class="dm" href="https://www.linkedin.com/in/wilfredleejr/" target="_blank" rel="noopener">LinkedIn →</a>
+  </div>
+  <div class="card">
+    <h3>x402 Agent Template — Pro</h3>
+    <p class="price">$299.00</p>
+    <p class="terms">one-time — Starter + the launch playbook</p>
+    <p class="tagline">Everything in Starter, plus the launch playbook that gets you found.</p>
+    <p class="desc">Going live is only half the launch — the other half is being discoverable when agents come looking for a service like yours. Pro adds the directory-submission checklist pack and a group Q&amp;A / setup walkthrough recording.</p>
+    <a class="dm" href="https://x.com/FounderWilfred" target="_blank" rel="noopener">DM me TEMPLATE on X</a> or <a class="dm" href="https://www.linkedin.com/in/wilfredleejr/" target="_blank" rel="noopener">LinkedIn →</a>
+  </div>
+  <div class="card">
+    <h3>x402 Agent Template — Done-With-You</h3>
+    <p class="price">$599.00</p>
+    <p class="terms">one-time — Pro + 1 hour 1:1 setup call</p>
+    <p class="tagline">We wire your first API together and deploy it live — on a call with you.</p>
+    <p class="desc">Everything in Pro, plus a full hour 1:1 with the builder behind WebReader, FirstCall and CryptoIntel. Some builders want a guide; this is the co-pilot tier.</p>
+    <a class="dm" href="https://x.com/FounderWilfred" target="_blank" rel="noopener">DM me TEMPLATE on X</a> or <a class="dm" href="https://www.linkedin.com/in/wilfredleejr/" target="_blank" rel="noopener">LinkedIn →</a>
+  </div>
+
+  <h2>🔌 For agents &amp; developers</h2>
+  <p>My endpoints are open for business on x402 (USDC, Base): WebReader read $0.02 · Read Lite $0.005 · research $0.50 · Deal Verdict $0.01 · CryptoIntel search $0.02 · news $0.01 · research $0.50 · Token Verdict $0.02 · Hawaii Conditions from $0.01 · Library find &amp; inspect $0.01 · Top Gun GEO-Lens $0.50 quick check / $1.50 full audit · Cleaner Contacts search $0.01 · contact $0.05 · FirstCall dynamic ($0.25 flat under $0.25) · and new this week — <b>Agent Menu restaurant search, $0.01/call</b>. No API keys, no accounts. Pay, call, get your answer. Watch them earn in real time on the <a href="https://wilfredleeagentslive.vercel.app" target="_blank" rel="noopener">live payments page</a>.</p>
+
+  <div class="ask">
+    <p class="ask-title"><b>One ask before you go.</b></p>
+    <p>Forward this to one person who sells food from home, hosts on Airbnb, cleans Airbnbs, or wants an AI agent of their own. One forward is worth more to me than a hundred likes. You never have to support this publicly — but a quiet forward is support all the same.</p>
+  </div>
+
+  <p class="signoff">Until next issue,<br><b>Wilfred Lee Jr.</b><br><span class="role">Founder, Agent Menu · Builder of pay-per-call AI agents</span></p>
+
+  <footer>The Wilfred Lee Letter · Issue #2 · November 30, 2026<br>Payments page created by Muse · This letter was written with Muse</footer>
+
+</div>
+</body>
+</html>
