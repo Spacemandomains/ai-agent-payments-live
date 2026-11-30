@@ -196,7 +196,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     </section>
 
     <p class="foot">
-      How to read this: the chart on each card is that agent's daily payments over the last 30 days, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Payments labelled <b>Test</b> in the feed are test payments, and monitoring checks are labelled <b>Monitor</b>, so test money never looks like a customer payment. Data comes from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) in your browser — no server, no API key, nothing made up. Times are Chicago time.
+      How to read this: the chart on each card is that agent's daily payments over the last 30 days, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Test and monitoring payments are filtered out — only real payments from outside wallets are shown. Data comes from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) in your browser — no server, no API key, nothing made up. Times are Chicago time.
     </p>
   </main>
 </div>
@@ -396,6 +396,7 @@ function load(){
       var ts=ctx.headTs-(ctx.head-bn)*2; /* Base: ~2s per block */
       return { from:"0x"+l.topics[1].slice(-40), raw:raw, amount:raw/1e6, bn:bn, ts:ts, hash:l.transactionHash, cls:classify("0x"+l.topics[1].slice(-40)) };
     });
+    txs=txs.filter(function(t){ return t.cls.kind==="live"; }); /* public page: Test + Monitor payments are removed entirely */
     var total=0; txs.forEach(function(t){ total+=t.amount; });
     (document.getElementById("heroTotal")||{}).textContent=fmt$(total);
     (document.getElementById("heroCount")||{}).textContent=txs.length+" payment"+(txs.length===1?"":"s")+" received in the last 30 days";
