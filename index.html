@@ -182,15 +182,6 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
 
   <!-- ======= CONTENT (right) ======= -->
   <main>
-    <section class="hero" aria-label="Total paid to my agents">
-      <div class="hlabel">Paid to my agents</div>
-      <div class="hbig"><span id="heroTotal">$—</span> <span>in the last 30 days</span></div>
-      <p class="hsub">Current balance: <b id="heroBalance">$—</b> USDC · <span id="heroCount">checking the chain…</span></p>
-      <div class="hrow">
-        <span class="scanNote" id="scanNote">Reading Base — this takes a few seconds.</span>
-        <button class="refreshBtn" id="refreshBtn" type="button">↻ Refresh now</button>
-      </div>
-    </section>
 
     <section aria-label="My AI agents">
       <div class="secHead"><h2>My AI Agents</h2><span class="count">11</span></div>
@@ -355,7 +346,7 @@ function load(){
   ]).then(function(res){
     var bal=parseInt(res[0],16)/1e6;
     var head=parseInt(res[1],16);
-    document.getElementById("heroBalance").textContent=fmt$(bal);
+    (document.getElementById("heroBalance")||{}).textContent=fmt$(bal);
     document.getElementById("wBalance").textContent=fmt$(bal);
     return rpc("eth_getBlockByNumber",["0x"+head.toString(16),false]).then(function(b){
       return {bal:bal, head:head, headTs:parseInt(b.timestamp,16)};
@@ -406,18 +397,18 @@ function load(){
       return { from:"0x"+l.topics[1].slice(-40), raw:raw, amount:raw/1e6, bn:bn, ts:ts, hash:l.transactionHash, cls:classify("0x"+l.topics[1].slice(-40)) };
     });
     var total=0; txs.forEach(function(t){ total+=t.amount; });
-    document.getElementById("heroTotal").textContent=fmt$(total);
-    document.getElementById("heroCount").textContent=txs.length+" payment"+(txs.length===1?"":"s")+" received in the last 30 days";
+    (document.getElementById("heroTotal")||{}).textContent=fmt$(total);
+    (document.getElementById("heroCount")||{}).textContent=txs.length+" payment"+(txs.length===1?"":"s")+" received in the last 30 days";
     document.getElementById("wSub").textContent=fmt$(total)+" paid to my agents in 30 days · balance "+fmt$(ctx.bal);
     document.getElementById("liveText").textContent="LIVE — refreshing every 72 hours";
-    document.getElementById("scanNote").textContent="Live from Base · block "+ctx.head.toLocaleString();
+    (document.getElementById("scanNote")||{}).textContent="Live from Base · block "+ctx.head.toLocaleString();
     document.getElementById("lastUpdated").textContent="Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT";
 
     updateAgents(txs, nowTs);
 
     document.getElementById("feedCount").textContent=txs.length? txs.length+" in 30 days" : "";
     if(!txs.length){
-      feed.innerHTML='<div class="waiting"><span class="wbig">⏳ Waiting for the next payment…</span><p>No payments landed in the last 30 days. This page checks Base every 72 hours — tap Refresh now to check again sooner.</p></div>';
+      feed.innerHTML='<div class="waiting"><span class="wbig">⏳ Waiting for the next payment…</span><p>No payments landed in the last 30 days. This page checks Base every 72 hours.</p></div>';
     } else {
       feed.innerHTML=txs.slice(0,30).map(function(t){
         var isNew=!firstLoad && !seenHashes[t.hash];
@@ -438,13 +429,13 @@ function load(){
        If nothing has loaded yet, show the calm waiting state. */
     if(firstLoad){
       document.getElementById("liveText").textContent="LIVE — refreshing every 72 hours";
-      document.getElementById("scanNote").textContent="Live from Base";
+      (document.getElementById("scanNote")||{}).textContent="Live from Base";
       document.getElementById("lastUpdated").textContent="";
       feed.innerHTML='<div class="waiting"><span class="wbig">⏳ Waiting for the next payment…</span><p>Looking for payments to the agents in the last 30 days.</p></div>';
     }
   }).then(function(){ loading=false; });
 }
-document.getElementById("refreshBtn").addEventListener("click", load);
+var _rb=document.getElementById("refreshBtn"); if(_rb) _rb.addEventListener("click", load);
 load();
 setInterval(load, 259200000); /* 72 hours */
 </script>
