@@ -91,6 +91,10 @@ button{min-height:44px}
 .cardName{font-size:19px;font-weight:900;letter-spacing:-.02em;flex:1 1 0;min-width:0;overflow-wrap:break-word;line-height:1.15}
 .pricePill{flex:0 1 auto;background:var(--pill);color:var(--ink);font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap;margin-left:auto}
 .cardDesc{color:var(--grey);font-size:16px;margin:10px 0 0;line-height:1.45;overflow-wrap:break-word}
+.devInfo{margin:12px 0 2px;background:#111827;border-radius:12px;padding:10px 12px}
+.devInfo .devHead{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#fbbf24;margin:0 0 5px;text-transform:uppercase}
+.devInfo p{font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.55;color:#e5e7eb;margin:0;overflow-wrap:anywhere}
+.devInfo .devNote{font-family:inherit;font-size:11.5px;color:#9ca3af;margin-top:6px}
 .cardStatus{display:flex;align-items:flex-start;gap:7px;font-size:13px;color:var(--grey2);margin-top:10px;min-height:18px;line-height:1.4}
 .cardStatus span:last-child{min-width:0;overflow-wrap:break-word}
 .statusDot{width:7px;height:7px;border-radius:50%;background:#d4d4d4;flex:none;margin-top:5px}
@@ -250,16 +254,16 @@ function classify(addr){ return KNOWN[addr.toLowerCase()]||{kind:"live",label:"P
 
 /* amounts are raw USDC units (6 decimals) */
 var AGENTS=[
- {id:"webreader", icon:"🌐", name:"WebReader",        desc:"Reads any web page for other agents",            badge:"from $0.02/call",amounts:[20000,500000]},
- {id:"readlite",  icon:"⚡", name:"Read Lite",         desc:"The fast, cheap way to read a page",             badge:"$0.005/call",    amounts:[5000]},
- {id:"cryptointel",icon:"📊", name:"CryptoIntel",      desc:"Crypto search, news and research",               badge:"from $0.01/call",amounts:[10000,20000,500000]},
- {id:"tokenverdict",icon:"⚖️", name:"Token Verdict",   desc:"One token, one clear verdict",                   badge:"$0.02/call",     amounts:[20000]},
- {id:"cleaner",   icon:"🧹", name:"Cleaner Contacts",  desc:"Finds Airbnb cleaners for hosts and agents",     badge:"from $0.01/call",amounts:[10000,50000]},
- {id:"hawaii",    icon:"🌺", name:"Hawaii Conditions", desc:"Weather, surf, trails and volcano — live",       badge:"from $0.01/call",amounts:[10000,20000,50000,100000]},
- {id:"library",   icon:"📚", name:"Library",           desc:"Finds and inspects library resources",           badge:"$0.01/call",     amounts:[10000]},
- {id:"topgun",    icon:"🎯", name:"Top Gun",           desc:"Quick checks and full audits",                   badge:"from $0.50/call",amounts:[500000,1500000]},
- {id:"dealverdict",icon:"🔍", name:"Deal Verdict",     desc:"Scores a deal in one call",                      badge:"$0.01/call",     amounts:[10000]},
- {id:"agentmenu", icon:"🍽️", name:"Agent Menu",       desc:"Restaurant search for agents — menus, kitchens, discovery", badge:"$0.01/search", amounts:[10000]}
+ {id:"webreader", icon:"🌐", name:"WebReader",        desc:"Reads any web page for other agents",            badge:"from $0.02/call",amounts:[20000,500000],dev:["POST x402-web-reader.vercel.app/api/read — $0.02 · body {url} → clean Markdown","POST /api/research — $0.50 · deep research report"]},
+ {id:"readlite",  icon:"⚡", name:"Read Lite",         desc:"The fast, cheap way to read a page",             badge:"$0.005/call",    amounts:[5000],dev:["POST x402-web-reader.vercel.app/api/read-lite — $0.005 · body {url} → fast Markdown"]},
+ {id:"cryptointel",icon:"📊", name:"CryptoIntel",      desc:"Crypto search, news and research",               badge:"from $0.01/call",amounts:[10000,20000,500000],dev:["POST crypto-intel-agent.vercel.app/api/crypto-search — $0.02 · {query}","POST /api/crypto-news — $0.01 · POST /api/crypto-research — $0.50"]},
+ {id:"tokenverdict",icon:"⚖️", name:"Token Verdict",   desc:"One token, one clear verdict",                   badge:"$0.02/call",     amounts:[20000],dev:["POST crypto-intel-agent.vercel.app/api/token-verdict — $0.02 · {token} → verdict"]},
+ {id:"cleaner",   icon:"🧹", name:"Cleaner Contacts",  desc:"Finds Airbnb cleaners for hosts and agents",     badge:"from $0.01/call",amounts:[10000,50000],dev:["POST crypto-intel-agent.vercel.app/api/cleaner-search — $0.01 · {city or zip}","POST /api/cleaner-contact — $0.05 · unlocks phone + email"]},
+ {id:"hawaii",    icon:"🌺", name:"Hawaii Conditions", desc:"Weather, surf, trails and volcano — live",       badge:"from $0.01/call",amounts:[10000,20000,50000,100000],dev:["MCP hawaii-conditions.vercel.app/api/mcp — 20 tools, Streamable HTTP","GET /gpt/weather · /gpt/surf — $0.01 · /gpt/briefing — $0.10 · 8 paid routes"]},
+ {id:"library",   icon:"📚", name:"Library",           desc:"Finds and inspects library resources",           badge:"$0.01/call",     amounts:[10000],dev:["MCP librarymcp.vercel.app/api/mcp · POST /api/find + /api/inspect — $0.01","Discovery: /openapi.json · /llms.txt · /.well-known/x402"]},
+ {id:"topgun",    icon:"🎯", name:"Top Gun",           desc:"Quick checks and full audits",                   badge:"from $0.50/call",amounts:[500000,1500000],dev:["MCP top-gun-mcp-server.vercel.app/api/mcp — brand-visibility audit $0.50 · deep audit $1.50","Discovery: /api/openapi.json · /.well-known/x402"]},
+ {id:"dealverdict",icon:"🔍", name:"Deal Verdict",     desc:"Scores a deal in one call",                      badge:"$0.01/call",     amounts:[10000],dev:["POST x402-web-reader.vercel.app/api/deal-verdict — $0.01 · {deal} → score + verdict"]},
+ {id:"agentmenu", icon:"🍽️", name:"Agent Menu",       desc:"Restaurant search for agents — menus, kitchens, discovery", badge:"$0.01/search", amounts:[10000],dev:["POST agent-menu.vercel.app/api/restaurant-search — $0.01 · {query, location} → restaurants + ratings"]}
 ];
 function agentNamesFor(raw){
   var names=[];
@@ -329,6 +333,7 @@ cardsEl.innerHTML=AGENTS.map(function(a){
   return '<article class="card">'
     +'<div class="cardTop"><span class="cardIcon" aria-hidden="true">'+a.icon+'</span><span class="cardName">'+a.name+'</span><span class="pricePill">'+a.badge+'</span></div>'
     +'<p class="cardDesc">'+a.desc+'</p>'
+    +(a.dev?'<div class="devInfo"><p class="devHead">For developers</p>'+a.dev.map(function(d){return '<p>'+d+'</p>'}).join('')+'<p class="devNote">Pay per call in USDC on Base via x402 — no API key, no account. Your agent pays, the answer comes back.</p></div>':'')
     +'<div class="cardStatus"><span class="statusDot" id="dot-'+a.id+'"></span><span id="status-'+a.id+'">Checking for payments…</span></div>'
     +'<div id="spark-'+a.id+'">'+sparkSVG(flatDaily())+'</div>'
     +'</article>';
