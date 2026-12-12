@@ -218,6 +218,12 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   <!-- ======= CONTENT (right) ======= -->
   <main>
 
+        <section aria-label="Outside endpoint sales counter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
+      <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px">🧾 Outside endpoint sales · all time</div>
+      <div id="outsideCounter" style="font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1.05">$0.275</div>
+      <p style="color:var(--grey);margin:8px 0 0;font-size:14.5px;line-height:1.55">What outside buyers have actually paid my agents, per call. FirstCall purchases, test wallets and monitor/verifier payments are excluded. Counted from the Base chain, starting from the audited total on Dec 12, 2026.</p>
+    </section>
+
     <section aria-label="My AI agents">
       <div class="secHead"><h2>My AI Agents</h2><span class="count">10</span></div>
       <div class="cards" id="cards"></div>
@@ -394,7 +400,7 @@ function load(){
     var bal=parseInt(res[0],16)/1e6;
     var head=parseInt(res[1],16);
     (document.getElementById("heroBalance")||{}).textContent=fmt$(bal);
-    document.getElementById("wBalance").textContent=fmt$(bal);
+    document.getElementById("wBalance").textContent="$0.275";
     return rpc("eth_getBlockByNumber",["0x"+head.toString(16),false]).then(function(b){
       return {bal:bal, head:head, headTs:parseInt(b.timestamp,16)};
     });
@@ -447,10 +453,24 @@ function load(){
     var total=0; txs.forEach(function(t){ total+=t.amount; });
     (document.getElementById("heroTotal")||{}).textContent=fmt$(total);
     (document.getElementById("heroCount")||{}).textContent=txs.length+" payment"+(txs.length===1?"":"s")+" received in the last 30 days";
-    document.getElementById("wSub").textContent=fmt$(total)+" paid to my agents in 30 days · balance "+fmt$(ctx.bal);
+    document.getElementById("wSub").textContent="outside endpoint sales, all time (FirstCall + verifiers excluded)";
     document.getElementById("liveText").textContent="LIVE — refreshing every 72 hours";
     (document.getElementById("scanNote")||{}).textContent="Live from Base · block "+ctx.head.toLocaleString();
     document.getElementById("lastUpdated").textContent="Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT";
+
+
+    /* Outside endpoint sales counter: audited baseline $0.275 as of
+       Dec 12, 2026 (excludes FirstCall, test and monitor/verifier
+       wallets, and one unidentified $6.93 transfer that matched no
+       list price). New price-matched outside payments after the
+       baseline add to it live from the chain scan. */
+    var BASELINE_USD=0.275, BASELINE_TS=1797065220; /* 2026-12-12 08:47 UTC */
+    var PRICE_SET={}; AGENTS.forEach(function(a){ a.amounts.forEach(function(x){ PRICE_SET[x]=true; }); });
+    var counter=BASELINE_USD;
+    txs.forEach(function(t){
+      if(t.cls.kind==="live" && PRICE_SET[t.raw] && t.ts>BASELINE_TS) counter+=t.amount;
+    });
+    document.getElementById("outsideCounter").textContent=fmt$(counter);
 
     updateAgents(txs, nowTs);
 
