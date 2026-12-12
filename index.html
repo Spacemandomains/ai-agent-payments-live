@@ -339,6 +339,18 @@ function rpc(method,params){
 }
 
 /* ---------- sparkline ---------- */
+function smoothPath(pts){
+  /* Catmull-Rom spline -> cubic beziers: flowing arches, no sharp peaks */
+  if(pts.length<2) return "";
+  var d="M"+pts[0][0].toFixed(1)+" "+pts[0][1].toFixed(1);
+  for(var i=0;i<pts.length-1;i++){
+    var p0=pts[Math.max(0,i-1)], p1=pts[i], p2=pts[i+1], p3=pts[Math.min(pts.length-1,i+2)];
+    var c1x=p1[0]+(p2[0]-p0[0])/6, c1y=p1[1]+(p2[1]-p0[1])/6;
+    var c2x=p2[0]-(p3[0]-p1[0])/6, c2y=p2[1]-(p3[1]-p1[1])/6;
+    d+=" C"+c1x.toFixed(1)+" "+c1y.toFixed(1)+", "+c2x.toFixed(1)+" "+c2y.toFixed(1)+", "+p2[0].toFixed(1)+" "+p2[1].toFixed(1);
+  }
+  return d;
+}
 function sparkSVG(daily){
   var W=300,H=64,PAD=6,BASE=H-4;
   var max=0; daily.forEach(function(v){ if(v>max) max=v; });
@@ -347,14 +359,11 @@ function sparkSVG(daily){
     var y = max>0 ? (BASE-8) - (v/max)*(BASE-26) : BASE-2;
     return [PAD+i*step, Math.round(y*10)/10];
   });
-  var linePts=pts.slice(0,pts.length-1);
-  var line="M"+linePts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L");
-  var last=pts[pts.length-2], tip=pts[pts.length-1];
-  var area=line+" L"+last[0].toFixed(1)+" "+H+" L"+pts[0][0].toFixed(1)+" "+H+" Z";
+  var line=smoothPath(pts);
+  var area=line+" L"+pts[pts.length-1][0].toFixed(1)+" "+H+" L"+pts[0][0].toFixed(1)+" "+H+" Z";
   return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'
     +'<path class="area" d="'+area+'"/>'
     +'<path class="line" d="'+line+'"/>'
-    +'<line class="tail" x1="'+last[0].toFixed(1)+'" y1="'+last[1].toFixed(1)+'" x2="'+tip[0].toFixed(1)+'" y2="'+tip[1].toFixed(1)+'"/>'
     +'</svg>';
 }
 function flatDaily(){ var a=[]; for(var i=0;i<30;i++) a.push(0); return a; }
