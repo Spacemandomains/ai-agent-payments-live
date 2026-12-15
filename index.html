@@ -370,7 +370,7 @@ var AGENTS=[
  {id:"tokenprice",icon:"💲", name:"Token Price",      desc:"Live USD token price by contract address",                  badge:"$0.002/call", amounts:[2000]},
  {id:"liquidations",icon:"💧",name:"Liquidations",    desc:"Crypto liquidation flow by coin, live",                     badge:"$0.003/call", amounts:[3000,10000]},
  {id:"stockquote",icon:"📈", name:"Stock Quote",       desc:"Live stock quotes, batch up to 10 tickers",                 badge:"$0.002/call", amounts:[2000]},
- {id:"flightstatus",icon:"✈️",name:"AI Wilf — Flight Status", desc:"Live flight status by flight number · #1 in Bazaar for “flight status tracker”", badge:"$0.005/call", amounts:[5000], url:"https://theaiwilf.vercel.app/api/flight-status", urlLabel:"theaiwilf.vercel.app/api/flight-status"}
+ {id:"flightstatus",icon:"✈️",name:"AI Wilf — Flight Status", desc:"Live flight status by flight number · #1 in Bazaar for “flight status tracker”", badge:"$0.005/call", amounts:[5000]}
 ];
 function agentNamesFor(raw){
   var names=[];
@@ -494,7 +494,6 @@ cardsEl.innerHTML=AGENTS.map(function(a){
   return '<article class="card">'
     +'<div class="cardTop"><span class="cardIcon" aria-hidden="true">'+a.icon+'</span><span class="cardName">'+a.name+'</span><span class="pricePill">'+a.badge+'</span></div>'
     +'<p class="cardDesc">'+a.desc+'</p>'
-    +(a.url?'<p style="margin:7px 0 0;font-size:13px"><a class="mono" href="'+a.url+'" target="_blank" rel="noopener" style="overflow-wrap:anywhere">'+a.urlLabel+' ↗</a></p>':'')
     +'<div class="cardStatus"><span class="statusDot" id="dot-'+a.id+'"></span><span id="status-'+a.id+'">Checking for payments…</span></div>'
     +'<div id="spark-'+a.id+'">'+sparkSVG(flatDaily())+'</div>'
     +'</article>';
