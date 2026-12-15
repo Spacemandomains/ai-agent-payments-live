@@ -127,10 +127,8 @@ button{min-height:44px}
 .dualChart{width:100%;height:auto;display:block}
 .dualChart .grid{stroke:#e5e7eb;stroke-width:1}
 .dualChart .axis{font-size:11px;fill:#737373;font-family:inherit}
-.dualChart .axisSales{fill:#6d28d9;font-weight:700}
-.dualChart .axisCalls{fill:#2563eb;font-weight:700}
-.dualChart .lineSales{fill:none;stroke:#6d28d9;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
-.dualChart .lineCalls{fill:none;stroke:#3b82f6;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.dualChart .axisSales{fill:#16a34a;font-weight:700}
+.dualChart .lineSales{fill:none;stroke:#16a34a;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
 .dualChart .endDot{stroke:#fff;stroke-width:2}
 .chartLegend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;font-weight:700;margin:4px 0 6px}
 .chartLegend .sw{display:inline-block;width:22px;height:4px;border-radius:99px;vertical-align:middle;margin-right:7px}
@@ -239,10 +237,10 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
 
     <section aria-label="Outside sales and paid calls chart" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-        <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2)">📈 Outside sales &amp; paid calls · last 30 days</div>
+        <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2)">📈 Outside sales · last 30 days</div>
         <div style="font-size:12.5px;font-weight:700;color:var(--green)"><span class="pulseDot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>LIVE · updates every 20 seconds</div>
       </div>
-      <div class="chartLegend"><span style="color:#6d28d9"><span class="sw" style="background:#6d28d9"></span>Outside sales, cumulative (left, $)</span><span style="color:#2563eb"><span class="sw" style="background:#3b82f6"></span>Outside paid calls, cumulative (right)</span></div>
+      <div class="chartLegend"><span style="color:#16a34a"><span class="sw" style="background:#16a34a"></span>Outside sales, cumulative ($)</span></div>
       <div id="heroChart"><p style="color:var(--grey)">Loading live chart from Base…</p></div>
       <p id="heroChartNote" style="color:var(--grey);margin:6px 0 0;font-size:13.5px;line-height:1.55">Outside buyers only. FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance.</p>
     </section>
@@ -260,7 +258,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     </section>
 
     <p class="foot">
-      How to read this: the chart on each card is that agent's daily payments (purple, left axis $) and paid calls (blue, right axis) over the last 30 days; the big chart is cumulative outside sales vs outside paid calls, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Test and monitoring payments are filtered out. Payments tagged <b>FirstCall</b> are purchases made by Wilfred's FirstCall agent — the agent that buys a new service's first call — shown under their own label. Data comes from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) in your browser — no server, no API key, nothing made up. Times are Chicago time.
+      How to read this: the green chart on each card is that agent's daily payments ($) over the last 30 days; the big green chart is cumulative outside sales, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Test and monitoring payments are filtered out. Payments tagged <b>FirstCall</b> are purchases made by Wilfred's FirstCall agent — the agent that buys a new service's first call — shown under their own label. Data comes from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) in your browser — no server, no API key, nothing made up. Times are Chicago time.
     </p>
     <section aria-label="Newsletter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:28px 0 4px">
       <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px">📰 The Wilfred Lee Letter · Issue #4</div>
@@ -379,35 +377,29 @@ function smoothPath(pts){
   return d;
 }
 function dualChartSVG(sales,calls,opts){
+  /* Single green line (Wilfred, Dec 14): smooth curve, clean grid/axes. */
   opts=opts||{};
-  var W=opts.W||720,H=opts.H||300,PL=opts.PL||58,PR=opts.PR||52,PT=18,PB=opts.PB||34;
+  var W=opts.W||720,H=opts.H||300,PL=opts.PL||58,PR=opts.PR||24,PT=18,PB=opts.PB||34;
   var iw=W-PL-PR, ih=H-PT-PB, n=sales.length;
   var maxS=Math.max.apply(null,sales.concat([0.01]))*1.15;
-  var maxC=Math.max.apply(null,calls.concat([1]))*1.15;
   function X(i){ return PL+iw*(n<2?0:i/(n-1)); }
   function YS(v){ return PT+ih-(v/maxS)*ih; }
-  function YC(v){ return PT+ih-(v/maxC)*ih; }
   var ptsS=sales.map(function(v,i){return [X(i),YS(v)];});
-  var ptsC=calls.map(function(v,i){return [X(i),YC(v)];});
-  var out='<svg class="dualChart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Dual axis line chart: outside sales in dollars on the left axis, paid calls on the right axis">';
+  var out='<svg class="dualChart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Line chart: cumulative outside sales in dollars over the last 30 days">';
   for(var g=0;g<=4;g++){
-    var y=PT+ih*g/4, sv=maxS*(1-g/4), cv=maxC*(1-g/4);
+    var y=PT+ih*g/4, sv=maxS*(1-g/4);
     out+='<line class="grid" x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'"/>';
     out+='<text class="axis axisSales" x="'+(PL-8)+'" y="'+(y+4)+'" text-anchor="end">$'+(sv<1?sv.toFixed(2):sv.toFixed(sv<10?1:0))+'</text>';
-    out+='<text class="axis axisCalls" x="'+(W-PR+8)+'" y="'+(y+4)+'">'+Math.round(cv)+'</text>';
   }
   out+='<text class="axis axisSales" x="'+PL+'" y="12">Outside sales $</text>';
-  out+='<text class="axis axisCalls" x="'+(W-PR)+'" y="12" text-anchor="end">Paid calls</text>';
   if(opts.xLabels){ opts.xLabels.forEach(function(lab){ out+='<text class="axis" x="'+X(lab[0])+'" y="'+(H-10)+'" text-anchor="middle">'+lab[1]+'</text>'; }); }
-  out+='<path class="lineCalls" d="'+smoothPath(ptsC)+'"/>';
   out+='<path class="lineSales" d="'+smoothPath(ptsS)+'"/>';
-  out+='<circle class="endDot" cx="'+ptsC[n-1][0]+'" cy="'+ptsC[n-1][1]+'" r="5" fill="#3b82f6"/>';
-  out+='<circle class="endDot" cx="'+ptsS[n-1][0]+'" cy="'+ptsS[n-1][1]+'" r="5" fill="#6d28d9"/>';
+  out+='<circle class="endDot" cx="'+ptsS[n-1][0]+'" cy="'+ptsS[n-1][1]+'" r="5" fill="#16a34a"/>';
   return out+'</svg>';
 }
 function sparkSVG(daily,calls){
   calls=calls||daily.map(function(){return 0;});
-  return dualChartSVG(daily,calls,{W:340,H:120,PL:44,PR:36,PB:14});
+  return dualChartSVG(daily,calls,{W:340,H:120,PL:44,PR:16,PB:14});
 }
 function flatDaily(){ var a=[]; for(var i=0;i<30;i++) a.push(0); return a; }
 
