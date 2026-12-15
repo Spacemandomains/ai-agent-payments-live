@@ -260,7 +260,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
 
     <div class="kpis" id="kpis">
       <div class="kpi"><div class="kl">Outside sales</div><div class="kv" id="kpiSales">$0.275</div><div class="ks">all time, audited baseline + live</div></div>
-      <div class="kpi"><div class="kl">Paying wallets</div><div class="kv" id="kpiWallets">—</div><div class="ks">outside, last 7 days</div></div>
+      <div class="kpi"><div class="kl">Paying wallets</div><div class="kv" id="kpiWallets">—</div><div class="ks">outside, last 30 days</div></div>
       <div class="kpi"><div class="kl">Bazaar listings</div><div class="kv">52</div><div class="ks">agents live in discovery</div></div>
       <div class="kpi"><div class="kl">Paid calls today</div><div class="kv" id="kpiToday">—</div><div class="ks">outside buyers, Chicago day</div></div>
     </div>
@@ -268,7 +268,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
 
     <section aria-label="Outside sales and paid calls chart" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-        <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2)">📈 Outside sales · last 7 days</div>
+        <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2)">📈 Outside sales · last 30 days</div>
         <div style="font-size:12.5px;font-weight:700;color:var(--green)"><span class="pulseDot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>LIVE · updates every 2 minutes</div>
       </div>
       <div class="chartLegend"><span style="color:#16a34a"><span class="sw" style="background:#16a34a"></span>Outside sales, cumulative ($)</span></div>
@@ -276,7 +276,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
       <p id="heroChartNote" style="color:var(--grey);margin:6px 0 0;font-size:13.5px;line-height:1.55">Outside buyers only. My own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance.</p>
     </section>
 
-    <section class="panel" aria-label="Daily outside revenue"><h3>Daily outside revenue</h3><p class="psub">Last 7 days · today highlighted · outside buyers only</p><div id="dailyBars"><p style="color:var(--grey)">Loading…</p></div></section>
+    <section class="panel" aria-label="Daily outside revenue"><h3>Daily outside revenue</h3><p class="psub">Last 30 days · today highlighted · outside buyers only</p><div id="dailyBars"><p style="color:var(--grey)">Loading…</p></div></section>
     <section class="panel" aria-label="Agent leaderboard"><h3>Today's top 4</h3><p class="psub">The four agents with the most outside payments today (Central Time), ranked by payment count — highest is #1. Resets daily at midnight CT.</p><div id="leaderboard"><p style="color:var(--grey)">Loading…</p></div></section>
 
     <section aria-label="My AI agents">
@@ -287,12 +287,12 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     <section class="feedSection" aria-label="Live payments">
       <div class="secHead"><h2>💸 Live payments</h2><span class="count" id="feedCount"></span></div>
       <div class="feed" id="feed">
-        <div class="waiting"><span class="wbig">Scanning Base…</span><p>Looking for payments to the agents in the last 7 days.</p></div>
+        <div class="waiting"><span class="wbig">Scanning Base…</span><p>Looking for payments to the agents in the last 30 days.</p></div>
       </div>
     </section>
 
     <p class="foot">
-      How to read this: the green chart on each card is that agent's daily payments ($) over the last 7 days; the big green chart is cumulative outside sales, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Test and monitoring payments are filtered out. Payments tagged <b>FirstCall</b> are purchases made by Wilfred's FirstCall agent — the agent that buys a new service's first call — shown under their own label. Data is scanned from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) by a cached server check shared by all visitors — no API key, nothing made up. Cards whose price is shared with other agents say so instead of claiming a payment. Times are Chicago time.
+      How to read this: the green chart on each card is that agent's daily payments ($) over the last 30 days; the big green chart is cumulative outside sales, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Test and monitoring payments are filtered out. Payments tagged <b>FirstCall</b> are purchases made by Wilfred's FirstCall agent — the agent that buys a new service's first call — shown under their own label. Data is scanned from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) by a cached server check shared by all visitors — no API key, nothing made up. Cards whose price is shared with other agents say so instead of claiming a payment. Times are Chicago time.
     </p>
     <section aria-label="Newsletter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:28px 0 4px">
       <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px">📰 The Wilfred Lee Letter · Issue #4</div>
@@ -321,7 +321,7 @@ var cachedHead=0;
 var cachedHeadTs=0;
 var TRANSFER_SIG="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 var PAD_TO="0x"+"0".repeat(24)+PAYOUT_L.slice(2);
-var RANGE_BLOCKS=3024000; /* 7 days at ~0.2s blocks (Base block time dropped from 2s; the old 1,296,000 was really 3 days) */
+var RANGE_BLOCKS=12960000; /* 30 days at ~0.2s blocks; direct scan is fallback only, normal path is segmented server scan */
 var CHUNK=50000; /* PublicNode max; direct scan is fallback only */
 var blockTsCache={};
 var seenHashes={};
@@ -387,9 +387,9 @@ function renderLeaderboard(stats){
   }).join("");
 }
 function ctDayKey(ts){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ts*1000));}
-function ctDayIndex(ts,nowTs){ /* 0..6 by Chicago calendar day, so chart days match feed dates */
+function ctDayIndex(ts,nowTs){ /* 0..29 by Chicago calendar day, so chart days match feed dates */
   var d=Math.round((Date.parse(ctDayKey(nowTs))-Date.parse(ctDayKey(ts)))/86400000);
-  return Math.max(0,Math.min(6,6-d));
+  return Math.max(0,Math.min(29,29-d));
 }
 
 function fmt$(n){ return "$"+n.toLocaleString("en-US",{minimumFractionDigits:(n<10&&n>0)?3:2,maximumFractionDigits:(n<10&&n>0)?3:2}); }
@@ -445,7 +445,7 @@ function dualChartSVG(sales,calls,opts){
   function X(i){ return PL+iw*(n<2?0:i/(n-1)); }
   function YS(v){ return PT+ih-(v/maxS)*ih; }
   var ptsS=sales.map(function(v,i){return [X(i),YS(v)];});
-  var out='<svg class="dualChart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Line chart: cumulative outside sales in dollars over the last 7 days">';
+  var out='<svg class="dualChart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Line chart: cumulative outside sales in dollars over the last 30 days">';
   for(var g=0;g<=4;g++){
     var y=PT+ih*g/4, sv=maxS*(1-g/4);
     out+='<line class="grid" x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'"/>';
@@ -470,10 +470,10 @@ function dailyBarsSVG(daySales,fmtDay){
   var out='<svg class="dualChart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Daily outside revenue bar chart">';
   for(var g=0;g<=4;g++){var y=PT+ih*g/4,sv=mx*(1-g/4);out+='<line class="grid" x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'"/><text class="axis axisSales" x="'+(PL-8)+'" y="'+(y+4)+'" text-anchor="end">$'+sv.toFixed(mx<0.05?3:2)+'</text>';}
   daySales.forEach(function(v,i){var h=(v/mx)*ih;out+='<rect x="'+(PL+i*bw+2)+'" y="'+(PT+ih-h)+'" width="'+Math.max(3,bw-4)+'" height="'+Math.max(h,v>0?3:0)+'" rx="3" fill="'+(i===n-1?'#16a34a':'#bbf7d0')+'"><title>'+fmtDay(n-1-i)+': $'+v.toFixed(3)+'</title></rect>';});
-  [0,3,6].forEach(function(i){out+='<text class="axis" x="'+(i===6?W-PR:PL+i*bw+bw/2)+'" y="'+(H-10)+'" text-anchor="'+(i===6?'end':'middle')+'">'+fmtDay(6-i)+(i===6?' · today':'')+'</text>';});
+  [0,10,20,29].forEach(function(i){out+='<text class="axis" x="'+(i===29?W-PR:PL+i*bw+bw/2)+'" y="'+(H-10)+'" text-anchor="'+(i===29?'end':'middle')+'">'+fmtDay(29-i)+(i===29?' · today':'')+'</text>';});
   return out+'</svg>';
 }
-function flatDaily(){ var a=[]; for(var i=0;i<7;i++) a.push(0); return a; }
+function flatDaily(){ var a=[]; for(var i=0;i<30;i++) a.push(0); return a; }
 
 /* ---------- render agent cards (static shell) ---------- */
 var cardsEl=document.getElementById("cards");
@@ -501,34 +501,72 @@ function updateAgents(txs, nowTs){
     document.getElementById("spark-"+a.id).innerHTML=sparkSVG(daily,dailyCalls);
     var dot=document.getElementById("dot-"+a.id), st=document.getElementById("status-"+a.id);
     if(last){ dot.classList.add("on"); st.textContent=(agentNamesFor(last.raw).length>1 ? "Last payment at this price "+fmtAmt(last.amount)+" · "+timeAgo(last.ts)+" (shared price)" : "Last paid "+fmtAmt(last.amount)+" · "+timeAgo(last.ts)); }
-    else { dot.classList.remove("on"); st.textContent=a.amounts.length? "No payment in the last 7 days yet" : "No on-chain chart for this one yet"; }
+    else { dot.classList.remove("on"); st.textContent=a.amounts.length? "No payment in the last 30 days yet" : "No on-chain chart for this one yet"; }
   });
 }
 
 /* ---------- main load ---------- */
 var apiBal=null, apiHeadTs=0, apiSecPerBlock=0.2, apiScannedAt=null, apiTsByHash={};
+var retainedPayments={}, segmentsLoaded=false;
+function mergeSegment(j){
+  if(!j||!j.ok||!Array.isArray(j.payments)) return false;
+  j.payments.forEach(function(p){
+    retainedPayments[p.hash+"-"+(p.logIndex||0)]=p;
+    if(p.ts) apiTsByHash[p.hash]=p.ts;
+  });
+  if(j.seg===0||cachedHead<j.head){
+    cachedHead=j.head; cachedHeadTs=j.headTs; apiBal=j.balance; apiHeadTs=j.headTs;
+    if(j.secPerBlock) apiSecPerBlock=j.secPerBlock;
+    apiScannedAt=j.scannedAt||apiScannedAt;
+  }
+  cachedRawLogs=Object.keys(retainedPayments).map(function(k){
+    var p=retainedPayments[k];
+    return {topics:[TRANSFER_SIG,"0x"+"0".repeat(24)+p.from.slice(2),PAD_TO],
+            data:"0x"+p.raw.toString(16), blockNumber:"0x"+p.bn.toString(16),
+            transactionHash:p.hash, logIndex:"0x"+(p.logIndex||0).toString(16)};
+  });
+  return true;
+}
+function fetchSegment(seg){
+  return fetch("/api/payments?seg="+seg,{headers:{"Accept":"application/json"}})
+    .then(function(r){ if(!r.ok) throw new Error("api "+r.status); return r.json(); })
+    .then(function(j){ return mergeSegment(j); })
+    .catch(function(){ return false; });
+}
+function fetchSegmentsSpaced(segs){
+  /* Spaced out (Wilfred, Dec 15): 4 segments at a time, pause between
+     batches, so a cold cache never bursts ~260 RPC calls at once.
+     Each segment is CDN-cached separately with staggered TTLs. */
+  var seq=Promise.resolve(), ok=false;
+  for(var i=0;i<segs.length;i+=4){
+    (function(batch){
+      seq=seq.then(function(){
+        return Promise.all(batch.map(fetchSegment)).then(function(rs){
+          if(rs.indexOf(true)>-1) ok=true;
+        });
+      }).then(function(){ return sleep(300); });
+    })(segs.slice(i,i+4));
+  }
+  return seq.then(function(){ return ok; });
+}
 function load(){
   if(loading) return; loading=true;
-  /* Shared scan: /api/payments does the 7-day Base scan once server-side
-     and Vercel's CDN caches it for 2 minutes, so visitors don't each
-     fire dozens of eth_getLogs calls at free public RPCs. If it fails, fall through to
-     the direct browser scan below. */
-  fetch("/api/payments",{headers:{"Accept":"application/json"}})
-    .then(function(r){ if(!r.ok) throw new Error("api "+r.status); return r.json(); })
-    .then(function(j){
-      if(!j.ok||!Array.isArray(j.payments)) throw new Error("api bad payload");
-      cachedRawLogs=j.payments.map(function(p){
-        return {topics:[TRANSFER_SIG,"0x"+"0".repeat(24)+p.from.slice(2),PAD_TO],
-                data:"0x"+p.raw.toString(16), blockNumber:"0x"+p.bn.toString(16),
-                transactionHash:p.hash, logIndex:"0x"+(p.logIndex||0).toString(16)};
+  if(!segmentsLoaded){
+    /* First load: newest week first so the page renders fast, then the
+       older 23 day-segments trickle in spaced out and re-render. */
+    fetchSegmentsSpaced([0,1,2,3,4,5,6]).then(function(ok){
+      loadDirect();
+      var rest=[]; for(var s=7;s<30;s++) rest.push(s);
+      return fetchSegmentsSpaced(rest).then(function(){
+        segmentsLoaded=true;
+        if(!loading){ loading=true; loadDirect(); }
+        else { setTimeout(function(){ if(!loading){ loading=true; loadDirect(); } },1500); }
       });
-      cachedHead=j.head; cachedHeadTs=j.headTs; apiBal=j.balance; apiHeadTs=j.headTs;
-      if(j.secPerBlock) apiSecPerBlock=j.secPerBlock;
-      apiScannedAt=j.scannedAt||null;
-      j.payments.forEach(function(p){ if(p.ts) apiTsByHash[p.hash]=p.ts; });
-    })
-    .catch(function(){ /* direct scan fallback */ })
-    .then(function(){ loadDirect(); });
+    });
+  } else {
+    /* Polls: only the two freshest segments; older days stay retained. */
+    fetchSegmentsSpaced([0,1]).then(function(){ loadDirect(); });
+  }
 }
 function loadDirect(){
   var feed=document.getElementById("feed");
@@ -593,7 +631,7 @@ function loadDirect(){
     txs=txs.filter(function(t){ return t.cls.kind==="live" || t.cls.kind==="firstcall"; }); /* public page: Test + Monitor payments are removed; FirstCall purchases show under their own FirstCall label */
     var total=0; txs.forEach(function(t){ total+=t.amount; });
     (document.getElementById("heroTotal")||{}).textContent=fmt$(total);
-    (document.getElementById("heroCount")||{}).textContent=txs.length+" payment"+(txs.length===1?"":"s")+" received in the last 7 days";
+    (document.getElementById("heroCount")||{}).textContent=txs.length+" payment"+(txs.length===1?"":"s")+" received in the last 30 days";
     document.getElementById("wSub").textContent="outside sales, all time (own FirstCall bootstrap + verifiers excluded)";
     document.getElementById("liveText").textContent="LIVE — updating every 2 minutes";
     (document.getElementById("scanNote")||{}).textContent="Live from Base · block "+ctx.head.toLocaleString();
@@ -602,13 +640,13 @@ function loadDirect(){
 
     /* Outside sales counter: audited baseline $0.275 as of Dec 12,
        2026, plus every price-matched outside payment after it that
-       is still inside the 7-day scan window (incl. four outside
+       is still inside the 30-day scan window (incl. four outside
        FirstCall jobs Dec 14 = $1.00). Excludes Wilfred's own
        FirstCall bootstrap, test and monitor/verifier wallets, and
        his own $6.93 Bazaar funding transfer. A scheduled audit
        rolls the baseline forward every few days so payments never
        age out of the window and drop the counter. */
-    var BASELINE_USD=0.275, BASELINE_TS=1797065220; /* 2026-12-12 08:47 UTC audited outside endpoint sales; outside FirstCall jobs (Dec 14) add live after this. Rolled forward by scheduled audit before they age out of the 7-day window. */
+    var BASELINE_USD=0.275, BASELINE_TS=1797065220; /* 2026-12-12 08:47 UTC audited outside endpoint sales; outside FirstCall jobs (Dec 14) add live after this. Rolled forward by scheduled audit before they age out of the 30-day window. */
     var PRICE_SET={}; AGENTS.forEach(function(a){ a.amounts.forEach(function(x){ PRICE_SET[x]=true; }); }); /* FirstCall $0.25 jobs paid by outside buyers count as sales (Wilfred, Dec 15, 2026); Wilfred's own FirstCall bootstrap wallet is excluded by classify() */
     var counter=BASELINE_USD;
     txs.forEach(function(t){
@@ -618,7 +656,7 @@ function loadDirect(){
     (document.getElementById("wBalance")||{}).textContent=fmt$(counter);
 
     /* Hero dual-axis chart: cumulative outside sales ($) vs cumulative
-       outside paid calls, daily over last 7 days. Outside = live payer
+       outside paid calls, daily over last 30 days. Outside = live payer
        + price-matched; FirstCall bootstrap/test/monitor excluded. */
     var daySales=flatDaily(), dayCalls=flatDaily();
     txs.forEach(function(t){
@@ -626,13 +664,13 @@ function loadDirect(){
       var di=ctDayIndex(t.ts,nowTs);
       daySales[di]+=t.amount; dayCalls[di]+=1;
     });
-    var cumS=[],cumC=[],runS=Math.max(0,counter-daySales.reduce(function(a,b){return a+b;},0)),runC=0; /* cumulative ends at the all-time counter; starts at sales before this 7-day window */
-    for(var di2=0;di2<7;di2++){ runS+=daySales[di2]; runC+=dayCalls[di2]; cumS.push(Math.round(runS*1000)/1000); cumC.push(runC); }
+    var cumS=[],cumC=[],runS=Math.max(0,counter-daySales.reduce(function(a,b){return a+b;},0)),runC=0; /* cumulative ends at the all-time counter; starts at sales before this 30-day window */
+    for(var di2=0;di2<30;di2++){ runS+=daySales[di2]; runC+=dayCalls[di2]; cumS.push(Math.round(runS*1000)/1000); cumC.push(runC); }
     var fmtDay=function(daysAgo){ return new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric"}).format(new Date((nowTs-daysAgo*86400)*1000)); };
     var hc=document.getElementById("heroChart");
-    hc.innerHTML=dualChartSVG(cumS,cumC,{xLabels:[[0,fmtDay(6)],[3,fmtDay(3)],[6,fmtDay(0)+" · now"]]});
+    hc.innerHTML=dualChartSVG(cumS,cumC,{xLabels:[[0,fmtDay(29)],[10,fmtDay(19)],[20,fmtDay(9)],[29,fmtDay(0)+" · now"]]});
     hc.classList.remove("chartFlash"); void hc.offsetWidth; hc.classList.add("chartFlash");
-    document.getElementById("heroChartNote").textContent="Outside buyers only: "+fmt$(counter)+" cumulative outside sales · "+runC+" outside paid calls in the last 7 days. My own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance. Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT.";
+    document.getElementById("heroChartNote").textContent="Outside buyers only: "+fmt$(counter)+" cumulative outside sales · "+runC+" outside paid calls in the last 30 days. My own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance. Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT.";
 
     /* KPI strip, daily bars, leaderboard, ticker */
     var wallets={},todayCalls=0,lbStats={},todayKey=ctDayKey(nowTs);
@@ -647,9 +685,9 @@ function loadDirect(){
 
     updateAgents(txs, nowTs);
 
-    document.getElementById("feedCount").textContent=txs.length? txs.length+" in 7 days" : "";
+    document.getElementById("feedCount").textContent=txs.length? txs.length+" in 30 days" : "";
     if(!txs.length){
-      feed.innerHTML='<div class="waiting"><span class="wbig">⏳ Waiting for the next payment…</span><p>No payments landed in the last 7 days. This page checks Base every 2 minutes.</p></div>';
+      feed.innerHTML='<div class="waiting"><span class="wbig">⏳ Waiting for the next payment…</span><p>No payments landed in the last 30 days. This page checks Base every 2 minutes.</p></div>';
     } else {
       feed.innerHTML=txs.slice(0,30).map(function(t){
         var isNew=!firstLoad && !seenHashes[t.hash];

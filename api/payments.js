@@ -9,17 +9,24 @@
 //   (1,296,000 blocks) was really 3 days, and every timestamp/date on
 //   the page was stretched 10x. A true 30-day scan is 12.96M blocks =
 //   260 PublicNode calls (50k max each) and rate-limits hard.
-//   Fix: honest 7-day window (61 calls), measured seconds-per-block,
-//   exact block timestamps for every displayed payment, and the
-//   all-time counter anchored to an audited baseline that a scheduled
-//   job rolls forward before payments age out of the window.
+//   Fix: measured seconds-per-block, exact block timestamps for every
+//   displayed payment, and the all-time counter anchored to an audited
+//   baseline that a scheduled job rolls forward.
+// - Dec 15, 2026 (Wilfred: "Space it out so we don't go over"): true
+//   30-day window, but spaced out. The scan is split into 30 one-day
+//   segments (?seg=0..29), each scanned gently (3 chunks at a time,
+//   pauses between batches) and cached separately on the CDN with
+//   staggered TTLs, so the ~260 RPC calls never land at once: today
+//   refreshes every 2 minutes, yesterday every 15, older days every
+//   1-3.5 hours, staggered so expiries don't bunch up.
 
 const PAYOUT = "0xea8B7221507d1A0549e1ab96000a54401A7fDaC1";
 const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 const TRANSFER_SIG =
   "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 const PAD_TO = "0x" + "0".repeat(24) + PAYOUT.toLowerCase().slice(2);
-const WINDOW_DAYS = 7;
+const WINDOW_DAYS = 30;
+const SEGMENTS = 30; // one segment per day, scanned + cached separately
 
 // Never displayed publicly (own machine/test + monitor/verifier wallets),
 // so they are filtered here; that keeps exact-timestamp lookups cheap.
@@ -101,6 +108,8 @@ async function scanChunk(fromBlock, toBlock) {
 
 module.exports = async (req, res) => {
   try {
+    const segParam = new URL(req.url, "https://x").searchParams.get("seg");
+    const seg = Math.max(0, Math.min(SEGMENTS - 1, parseInt(segParam || "0", 10) || 0));
     const [balHex, headHex] = await Promise.all([
       rpcAny("eth_call", [
         { to: USDC, data: "0x70a08231" + "0".repeat(24) + PAYOUT.toLowerCase().slice(2) },
@@ -119,19 +128,26 @@ module.exports = async (req, res) => {
     const headTs = parseInt(headBlock.timestamp, 16);
     const probeTs = parseInt(probeBlock.timestamp, 16);
     const secPerBlock = (headTs - probeTs) / probeBack;
-    const rangeBlocks = Math.round((WINDOW_DAYS * 86400) / secPerBlock);
-    const fromBlock = Math.max(0, head - rangeBlocks + 1);
+    const blocksPerDay = Math.round(86400 / secPerBlock);
+    const segEnd = head - seg * blocksPerDay;
+    // Pad the older edge by half a day: segments are cached at different
+    // times, so overlap (deduped by the client) prevents boundary gaps.
+    const segStart = Math.max(0, segEnd - blocksPerDay - Math.round(blocksPerDay / 2) + 1);
+    const fromBlock = segStart;
+    const toBlock = segEnd;
 
     const chunks = [];
-    for (let s = fromBlock; s <= head; s += 50000) {
-      chunks.push([s, Math.min(head, s + 49999)]);
+    for (let s = fromBlock; s <= toBlock; s += 50000) {
+      chunks.push([s, Math.min(toBlock, s + 49999)]);
     }
     let logs = [];
-    for (let i = 0; i < chunks.length; i += 10) {
+    // Spaced out: 3 chunks at a time with a pause, never a burst.
+    for (let i = 0; i < chunks.length; i += 3) {
       const batch = await Promise.all(
-        chunks.slice(i, i + 10).map(([s, e]) => scanChunk(s, e))
+        chunks.slice(i, i + 3).map(([s, e]) => scanChunk(s, e))
       );
       logs = logs.concat(batch.flat());
+      if (i + 3 < chunks.length) await sleep(250);
     }
 
     const seen = new Set();
@@ -176,9 +192,11 @@ module.exports = async (req, res) => {
     }
     payments = payments.map((p) => ({ ...p, ts: tsByBlock[p.bn] || null }));
 
+    // Staggered TTLs so segment expiries never bunch into one burst.
+    const ttl = seg === 0 ? 120 : seg === 1 ? 900 : 3600 + seg * 300;
     res.setHeader(
       "Cache-Control",
-      "public, s-maxage=120, stale-while-revalidate=900"
+      `public, s-maxage=${ttl}, stale-while-revalidate=86400`
     );
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.status(200).json({
@@ -187,6 +205,7 @@ module.exports = async (req, res) => {
       headTs,
       secPerBlock,
       windowDays: WINDOW_DAYS,
+      seg,
       balance: parseInt(balHex, 16) / 1e6,
       payments,
       scannedAt: new Date().toISOString(),
