@@ -195,6 +195,28 @@ button{min-height:44px}
   .page{padding-left:24px;padding-right:24px}
 }
 
+
+/* ---------- redesign Dec 14: KPI, bars, leaderboard, ticker ---------- */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 20px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.kpi .kl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey2);font-weight:700}
+.kpi .kv{font-size:26px;font-weight:900;letter-spacing:-.03em;margin-top:4px}
+.kpi .ks{font-size:12.5px;color:var(--grey)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 20px}
+.panel h3{margin:0 0 4px;font-size:16px;font-weight:900;letter-spacing:-.01em}
+.panel .psub{color:var(--grey);font-size:13.5px;margin:0 0 14px}
+.lbRow{display:grid;grid-template-columns:130px 1fr 64px;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.lbName{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbTrack{height:10px;background:#f0fdf4;border-radius:99px;overflow:hidden}
+.lbBar{height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:99px;min-width:3px;transition:width .8s ease}
+.lbAmt{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.tickerWrap{overflow:hidden;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 0;margin:0 0 20px;white-space:nowrap}
+.ticker{display:inline-block;animation:tick 40s linear infinite;font-size:13.5px;font-weight:700}
+.ticker span{margin:0 22px}.ticker b{color:var(--green)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker{animation:none}}
+.mileLabel{font-size:11px;font-weight:800;fill:#166534}
 /* ---------- widget ---------- */
 #widget{display:none}
 html[data-hatch-view="widget"] #app{display:none}
@@ -235,6 +257,14 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
       <p style="color:var(--grey);margin:8px 0 0;font-size:14.5px;line-height:1.55">What outside buyers have actually paid my agents, per call. FirstCall purchases, test wallets and monitor/verifier payments are excluded. Counted from the Base chain, starting from the audited total on Dec 12, 2026.</p>
     </section>
 
+    <div class="kpis" id="kpis">
+      <div class="kpi"><div class="kl">Outside sales</div><div class="kv" id="kpiSales">$0.275</div><div class="ks">all time, audited baseline + live</div></div>
+      <div class="kpi"><div class="kl">Paying wallets</div><div class="kv" id="kpiWallets">—</div><div class="ks">outside, last 30 days</div></div>
+      <div class="kpi"><div class="kl">Bazaar listings</div><div class="kv">51</div><div class="ks">agents live in discovery</div></div>
+      <div class="kpi"><div class="kl">Paid calls today</div><div class="kv" id="kpiToday">—</div><div class="ks">outside buyers, Chicago day</div></div>
+    </div>
+    <div class="tickerWrap" aria-label="Live payment ticker"><div class="ticker" id="ticker"><span>Watching Base for the next payment…</span></div></div>
+
     <section aria-label="Outside sales and paid calls chart" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
         <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2)">📈 Outside sales · last 30 days</div>
@@ -244,6 +274,9 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
       <div id="heroChart"><p style="color:var(--grey)">Loading live chart from Base…</p></div>
       <p id="heroChartNote" style="color:var(--grey);margin:6px 0 0;font-size:13.5px;line-height:1.55">Outside buyers only. FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance.</p>
     </section>
+
+    <section class="panel" aria-label="Daily outside revenue"><h3>Daily outside revenue</h3><p class="psub">Last 30 days · today highlighted · outside buyers only</p><div id="dailyBars"><p style="color:var(--grey)">Loading…</p></div></section>
+    <section class="panel" aria-label="Agent leaderboard"><h3>Agent leaderboard</h3><p class="psub">Outside revenue by agent, last 30 days. Shared prices are grouped honestly.</p><div id="leaderboard"><p style="color:var(--grey)">Loading…</p></div></section>
 
     <section aria-label="My AI agents">
       <div class="secHead"><h2>My AI Agents</h2><span class="count">17</span></div>
@@ -398,8 +431,20 @@ function dualChartSVG(sales,calls,opts){
   return out+'</svg>';
 }
 function sparkSVG(daily,calls){
-  calls=calls||daily.map(function(){return 0;});
-  return dualChartSVG(daily,calls,{W:340,H:120,PL:44,PR:16,PB:14});
+  var W=340,H=72,PL=4,PR=4,PT=8,PB=4,iw=W-PL-PR,ih=H-PT-PB,n=daily.length;
+  var mx=Math.max.apply(null,daily.concat([0.001]))*1.2;
+  var pts=daily.map(function(v,i){return [PL+iw*i/(n-1), PT+ih-(v/mx)*ih];});
+  var gid='s'+Math.floor(Math.random()*1e9);
+  return '<svg class="dualChart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Daily payments sparkline"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity=".3"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0"/></linearGradient></defs><path d="'+smoothPath(pts)+' L'+pts[n-1][0]+' '+(PT+ih)+' L'+pts[0][0]+' '+(PT+ih)+' Z" fill="url(#'+gid+')"/><path class="lineSales" stroke-width="2" d="'+smoothPath(pts)+'"/><circle cx="'+pts[n-1][0]+'" cy="'+pts[n-1][1]+'" r="3.5" fill="#16a34a" stroke="#fff" stroke-width="1.5"/></svg>';
+}
+function dailyBarsSVG(daySales,fmtDay){
+  var W=720,H=220,PL=52,PR=16,PT=16,PB=34,iw=W-PL-PR,ih=H-PT-PB,n=daySales.length;
+  var mx=Math.max.apply(null,daySales.concat([0.01]))*1.15,bw=iw/n;
+  var out='<svg class="dualChart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Daily outside revenue bar chart">';
+  for(var g=0;g<=4;g++){var y=PT+ih*g/4,sv=mx*(1-g/4);out+='<line class="grid" x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'"/><text class="axis axisSales" x="'+(PL-8)+'" y="'+(y+4)+'" text-anchor="end">$'+sv.toFixed(2)+'</text>';}
+  daySales.forEach(function(v,i){var h=(v/mx)*ih;out+='<rect x="'+(PL+i*bw+2)+'" y="'+(PT+ih-h)+'" width="'+Math.max(3,bw-4)+'" height="'+Math.max(h,v>0?3:0)+'" rx="3" fill="'+(i===n-1?'#16a34a':'#bbf7d0')+'"><title>'+fmtDay(n-1-i)+': $'+v.toFixed(3)+'</title></rect>';});
+  [0,10,20,29].forEach(function(i){out+='<text class="axis" x="'+(PL+i*bw+bw/2)+'" y="'+(H-10)+'" text-anchor="middle">'+fmtDay(29-i)+(i===29?' · today':'')+'</text>';});
+  return out+'</svg>';
 }
 function flatDaily(){ var a=[]; for(var i=0;i<30;i++) a.push(0); return a; }
 
@@ -530,9 +575,22 @@ function load(){
     for(var di2=0;di2<30;di2++){ runS+=daySales[di2]; runC+=dayCalls[di2]; cumS.push(Math.round(runS*1000)/1000); cumC.push(runC); }
     var fmtDay=function(daysAgo){ return new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric"}).format(new Date((nowTs-daysAgo*86400)*1000)); };
     var hc=document.getElementById("heroChart");
-    hc.innerHTML=dualChartSVG(cumS,cumC,{xLabels:[[0,fmtDay(29)],[10,fmtDay(19)],[20,fmtDay(9)],[29,fmtDay(0)+" · now"]]});
+    hc.innerHTML=dualChartSVG(cumS,cumC,{xLabels:[[0,fmtDay(29)],[10,fmtDay(19)],[20,fmtDay(9)],[29,fmtDay(0)+" · now"]],milestones:[[29-Math.floor((nowTs-1797300000)/86400),"FirstCall $1 night"]]});
     hc.classList.remove("chartFlash"); void hc.offsetWidth; hc.classList.add("chartFlash");
     document.getElementById("heroChartNote").textContent="Outside buyers only: "+fmt$(counter)+" cumulative outside sales · "+runC+" outside paid calls in the last 30 days. FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance. Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT.";
+
+    /* KPI strip, daily bars, leaderboard, ticker */
+    var wallets={},todayCalls=0,lb={};
+    txs.forEach(function(t){ if(t.cls.kind!=="live"||!PRICE_SET[t.raw])return; wallets[t.from]=1; if(29-Math.floor((nowTs-t.ts)/86400)===29)todayCalls++; var nm=primaryName(t.raw); lb[nm]=(lb[nm]||0)+t.amount; });
+    document.getElementById("kpiSales").textContent=fmt$(counter);
+    document.getElementById("kpiWallets").textContent=Object.keys(wallets).length;
+    document.getElementById("kpiToday").textContent=todayCalls;
+    document.getElementById("dailyBars").innerHTML=dailyBarsSVG(daySales,fmtDay);
+    var lbRows=Object.keys(lb).map(function(k){return [k,lb[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
+    var lbMax=lbRows.length?lbRows[0][1]:1;
+    document.getElementById("leaderboard").innerHTML=lbRows.length?lbRows.map(function(r){return '<div class="lbRow"><span class="lbName">'+r[0]+'</span><span class="lbTrack"><span class="lbBar" style="display:block;width:'+Math.max(3,r[1]/lbMax*100)+'%"></span></span><span class="lbAmt">'+fmt$(r[1])+'</span></div>';}).join(""):'<p style="color:var(--grey)">No outside revenue in the last 30 days yet.</p>';
+    var tickItems=txs.filter(function(t){return t.cls.kind==="live"&&PRICE_SET[t.raw];}).slice(0,12).map(function(t){return '<span>'+primaryName(t.raw)+' <b>+'+fmtAmt(t.amount)+'</b> · '+timeAgo(t.ts)+'</span>';}).join("");
+    document.getElementById("ticker").innerHTML=tickItems?tickItems+tickItems:'<span>Watching Base for the next payment…</span>';
 
     updateAgents(txs, nowTs);
 
