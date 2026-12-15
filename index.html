@@ -452,7 +452,7 @@ function dualChartSVG(sales,calls,opts){
     out+='<text class="axis axisSales" x="'+(PL-8)+'" y="'+(y+4)+'" text-anchor="end">$'+(sv<1?sv.toFixed(2):sv.toFixed(sv<10?1:0))+'</text>';
   }
   out+='<text class="axis axisSales" x="'+PL+'" y="12">Outside sales $</text>';
-  if(opts.xLabels){ opts.xLabels.forEach(function(lab){ out+='<text class="axis" x="'+X(lab[0])+'" y="'+(H-10)+'" text-anchor="middle">'+lab[1]+'</text>'; }); }
+  if(opts.xLabels){ opts.xLabels.forEach(function(lab,i){ var last=i===opts.xLabels.length-1; out+='<text class="axis" x="'+(last?W-PR:X(lab[0]))+'" y="'+(H-10)+'" text-anchor="'+(last?'end':'middle')+'">'+lab[1]+'</text>'; }); }
   out+='<path class="lineSales" d="'+smoothPath(ptsS)+'"/>';
   out+='<circle class="endDot" cx="'+ptsS[n-1][0]+'" cy="'+ptsS[n-1][1]+'" r="5" fill="#16a34a"/>';
   return out+'</svg>';
