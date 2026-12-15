@@ -253,13 +253,13 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   <main>
 
         <section aria-label="Outside endpoint sales counter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
-      <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px">🧾 Outside endpoint sales · all time</div>
-      <div id="outsideCounter" style="font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1.05">$0.275</div>
-      <p style="color:var(--grey);margin:8px 0 0;font-size:14.5px;line-height:1.55">What outside buyers have actually paid my agents, per call. FirstCall purchases, test wallets and monitor/verifier payments are excluded. Counted from the Base chain, starting from the audited total on Dec 12, 2026.</p>
+      <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px">🧾 Outside sales · all time</div>
+      <div id="outsideCounter" style="font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1.05">$1.275</div>
+      <p style="color:var(--grey);margin:8px 0 0;font-size:14.5px;line-height:1.55">What outside buyers have actually paid my agents, per call. Outside FirstCall jobs count; my own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded. Counted from the Base chain, starting from the audited total on Dec 12, 2026.</p>
     </section>
 
     <div class="kpis" id="kpis">
-      <div class="kpi"><div class="kl">Outside sales</div><div class="kv" id="kpiSales">$0.275</div><div class="ks">all time, audited baseline + live</div></div>
+      <div class="kpi"><div class="kl">Outside sales</div><div class="kv" id="kpiSales">$1.275</div><div class="ks">all time, audited baseline + live</div></div>
       <div class="kpi"><div class="kl">Paying wallets</div><div class="kv" id="kpiWallets">—</div><div class="ks">outside, last 30 days</div></div>
       <div class="kpi"><div class="kl">Bazaar listings</div><div class="kv">52</div><div class="ks">agents live in discovery</div></div>
       <div class="kpi"><div class="kl">Paid calls today</div><div class="kv" id="kpiToday">—</div><div class="ks">outside buyers, Chicago day</div></div>
@@ -273,7 +273,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
       </div>
       <div class="chartLegend"><span style="color:#16a34a"><span class="sw" style="background:#16a34a"></span>Outside sales, cumulative ($)</span></div>
       <div id="heroChart"><p style="color:var(--grey)">Loading live chart from Base…</p></div>
-      <p id="heroChartNote" style="color:var(--grey);margin:6px 0 0;font-size:13.5px;line-height:1.55">Outside buyers only. FirstCall purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance.</p>
+      <p id="heroChartNote" style="color:var(--grey);margin:6px 0 0;font-size:13.5px;line-height:1.55">Outside buyers only. My own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance.</p>
     </section>
 
     <section class="panel" aria-label="Daily outside revenue"><h3>Daily outside revenue</h3><p class="psub">Last 30 days · today highlighted · outside buyers only</p><div id="dailyBars"><p style="color:var(--grey)">Loading…</p></div></section>
@@ -537,7 +537,7 @@ function loadDirect(){
     var head=parseInt(res[1],16);
     if(cachedHead>head&&apiBal!==null){ return {bal:apiBal,head:cachedHead,headTs:apiHeadTs}; }
     (document.getElementById("heroBalance")||{}).textContent=fmt$(bal);
-    document.getElementById("wBalance").textContent="$0.275";
+    document.getElementById("wBalance").textContent="$1.275";
     return rpc("eth_getBlockByNumber",["0x"+head.toString(16),false]).then(function(b){
       return {bal:bal, head:head, headTs:parseInt(b.timestamp,16)};
     });
@@ -590,19 +590,20 @@ function loadDirect(){
     var total=0; txs.forEach(function(t){ total+=t.amount; });
     (document.getElementById("heroTotal")||{}).textContent=fmt$(total);
     (document.getElementById("heroCount")||{}).textContent=txs.length+" payment"+(txs.length===1?"":"s")+" received in the last 30 days";
-    document.getElementById("wSub").textContent="outside endpoint sales, all time (FirstCall + verifiers excluded)";
+    document.getElementById("wSub").textContent="outside sales, all time (own FirstCall bootstrap + verifiers excluded)";
     document.getElementById("liveText").textContent="LIVE — updating every 20 seconds";
     (document.getElementById("scanNote")||{}).textContent="Live from Base · block "+ctx.head.toLocaleString();
     document.getElementById("lastUpdated").textContent="Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT";
 
 
-    /* Outside endpoint sales counter: audited baseline $0.275 as of
-       Dec 12, 2026 (excludes FirstCall, test and monitor/verifier
-       wallets, and one unidentified $6.93 transfer that matched no
-       list price). New price-matched outside payments after the
-       baseline add to it live from the chain scan. */
-    var BASELINE_USD=0.275, BASELINE_TS=1797065220; /* 2026-12-12 08:47 UTC */
-    var PRICE_SET={}; AGENTS.forEach(function(a){ a.amounts.forEach(function(x){ PRICE_SET[x]=true; }); }); delete PRICE_SET[250000]; /* outside endpoint sales exclude FirstCall $0.25 purchases, matching the counter definition above; they still show in the feed */
+    /* Outside sales counter: restated baseline $1.275 as of Dec 12,
+       2026 ($0.275 audited endpoint sales + $1.00 four outside
+       FirstCall jobs; excludes Wilfred's own FirstCall bootstrap,
+       test and monitor/verifier wallets, and one unidentified $6.93
+       transfer that matched no list price). New price-matched
+       outside payments after the baseline add to it live. */
+    var BASELINE_USD=1.275, BASELINE_TS=1797065220; /* 2026-12-12 08:47 UTC: $0.275 audited endpoint sales + $1.00 four outside FirstCall jobs, restated Dec 15, 2026 at Wilfred's direction */
+    var PRICE_SET={}; AGENTS.forEach(function(a){ a.amounts.forEach(function(x){ PRICE_SET[x]=true; }); }); /* FirstCall $0.25 jobs paid by outside buyers count as sales (Wilfred, Dec 15, 2026); Wilfred's own FirstCall bootstrap wallet is excluded by classify() */
     var counter=BASELINE_USD;
     txs.forEach(function(t){
       if(t.cls.kind==="live" && PRICE_SET[t.raw] && t.ts>BASELINE_TS) counter+=t.amount;
@@ -625,7 +626,7 @@ function loadDirect(){
     var hc=document.getElementById("heroChart");
     hc.innerHTML=dualChartSVG(cumS,cumC,{xLabels:[[0,fmtDay(29)],[10,fmtDay(19)],[20,fmtDay(9)],[29,fmtDay(0)+" · now"]],milestones:[[29-Math.floor((nowTs-1797300000)/86400),"FirstCall $1 night"]]});
     hc.classList.remove("chartFlash"); void hc.offsetWidth; hc.classList.add("chartFlash");
-    document.getElementById("heroChartNote").textContent="Outside buyers only: "+fmt$(counter)+" cumulative outside sales · "+runC+" outside paid calls in the last 30 days. FirstCall purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance. Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT.";
+    document.getElementById("heroChartNote").textContent="Outside buyers only: "+fmt$(counter)+" cumulative outside sales · "+runC+" outside paid calls in the last 30 days. My own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance. Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT.";
 
     /* KPI strip, daily bars, leaderboard, ticker */
     var wallets={},todayCalls=0,lbStats={},todayKey=ctDayKey(nowTs);
