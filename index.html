@@ -206,7 +206,8 @@ button{min-height:44px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 20px}
 .panel h3{margin:0 0 4px;font-size:16px;font-weight:900;letter-spacing:-.01em}
 .panel .psub{color:var(--grey);font-size:13.5px;margin:0 0 14px}
-.lbRow{display:grid;grid-template-columns:130px 1fr 64px;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.lbRow{display:grid;grid-template-columns:30px minmax(110px,190px) 1fr 64px;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.lbRank{color:var(--grey2);font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 .lbName{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lbTrack{height:10px;background:#f0fdf4;border-radius:99px;overflow:hidden}
 .lbBar{height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:99px;min-width:3px;transition:width .8s ease}
@@ -276,7 +277,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     </section>
 
     <section class="panel" aria-label="Daily outside revenue"><h3>Daily outside revenue</h3><p class="psub">Last 30 days · today highlighted · outside buyers only</p><div id="dailyBars"><p style="color:var(--grey)">Loading…</p></div></section>
-    <section class="panel" aria-label="Agent leaderboard"><h3>Agent leaderboard</h3><p class="psub">Outside revenue by agent, last 30 days. Shared prices are grouped honestly.</p><div id="leaderboard"><p style="color:var(--grey)">Loading…</p></div></section>
+    <section class="panel" aria-label="Agent leaderboard"><h3>Agent leaderboard</h3><p class="psub">All 17 agents, ranked by outside revenue, last 30 days. Each outside payment is attributed to the agent confirmed selling at that price; agents with no confirmed outside sale show $0.00.</p><div id="leaderboard"><p style="color:var(--grey)">Loading…</p></div></section>
 
     <section aria-label="My AI agents">
       <div class="secHead"><h2>My AI Agents</h2><span class="count">17</span></div>
@@ -363,6 +364,20 @@ function agentNamesFor(raw){
 function primaryName(raw){
   var m={5000:"Read Lite",10000:"a $0.01 agent",20000:"a $0.02 agent",50000:"a $0.05 agent",1000:"a $0.001 agent",2000:"Token Price",100000:"a $0.10 agent",250000:"FirstCall",500000:"a $0.50 agent"};
   return m[raw]||"an agent";
+}
+/* Leaderboard attribution: the chain names an amount, not an endpoint.
+   Attribute each outside payment to the agent confirmed (payment log)
+   as selling at that price. Amounts with no confirmed seller stay
+   unattributed rather than being guessed onto an agent. */
+var LB_ATTRIBUTION={1000:"cryptointel",2000:"tokenprice",10000:"topgun",20000:"cryptointel",100000:"topgun",250000:"firstcall",500000:"cryptointel"};
+function renderLeaderboard(rev){
+  var rows=AGENTS.map(function(a){return {name:a.name,icon:a.icon,rev:rev[a.id]||0};})
+    .sort(function(x,y){return (y.rev-x.rev)||x.name.localeCompare(y.name);});
+  var mx=rows.length?rows[0].rev:0;
+  document.getElementById("leaderboard").innerHTML=rows.map(function(r,i){
+    var w=r.rev>0&&mx>0?Math.max(3,r.rev/mx*100):0;
+    return '<div class="lbRow"><span class="lbRank">'+(i+1)+'</span><span class="lbName">'+r.icon+' '+r.name+'</span><span class="lbTrack"><span class="lbBar" style="display:block;width:'+w+'%;min-width:'+(w?'3px':'0')+'"></span></span><span class="lbAmt">'+fmt$(r.rev)+'</span></div>';
+  }).join("");
 }
 
 function fmt$(n){ return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:(n<1&&n>0)?3:2}); }
@@ -458,6 +473,7 @@ cardsEl.innerHTML=AGENTS.map(function(a){
     +'<div id="spark-'+a.id+'">'+sparkSVG(flatDaily())+'</div>'
     +'</article>';
 }).join("");
+renderLeaderboard({}); /* all 17 names visible immediately, $0.00 until live data lands */
 
 function updateAgents(txs, nowTs){
   AGENTS.forEach(function(a){
@@ -580,15 +596,13 @@ function load(){
     document.getElementById("heroChartNote").textContent="Outside buyers only: "+fmt$(counter)+" cumulative outside sales · "+runC+" outside paid calls in the last 30 days. FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance. Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT.";
 
     /* KPI strip, daily bars, leaderboard, ticker */
-    var wallets={},todayCalls=0,lb={};
-    txs.forEach(function(t){ if(t.cls.kind!=="live"||!PRICE_SET[t.raw])return; wallets[t.from]=1; if(29-Math.floor((nowTs-t.ts)/86400)===29)todayCalls++; var nm=primaryName(t.raw); lb[nm]=(lb[nm]||0)+t.amount; });
+    var wallets={},todayCalls=0,lbRev={};
+    txs.forEach(function(t){ if(t.cls.kind!=="live"||!PRICE_SET[t.raw])return; wallets[t.from]=1; if(29-Math.floor((nowTs-t.ts)/86400)===29)todayCalls++; var aid=LB_ATTRIBUTION[t.raw]; if(aid)lbRev[aid]=(lbRev[aid]||0)+t.amount; });
     document.getElementById("kpiSales").textContent=fmt$(counter);
     document.getElementById("kpiWallets").textContent=Object.keys(wallets).length;
     document.getElementById("kpiToday").textContent=todayCalls;
     document.getElementById("dailyBars").innerHTML=dailyBarsSVG(daySales,fmtDay);
-    var lbRows=Object.keys(lb).map(function(k){return [k,lb[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
-    var lbMax=lbRows.length?lbRows[0][1]:1;
-    document.getElementById("leaderboard").innerHTML=lbRows.length?lbRows.map(function(r){return '<div class="lbRow"><span class="lbName">'+r[0]+'</span><span class="lbTrack"><span class="lbBar" style="display:block;width:'+Math.max(3,r[1]/lbMax*100)+'%"></span></span><span class="lbAmt">'+fmt$(r[1])+'</span></div>';}).join(""):'<p style="color:var(--grey)">No outside revenue in the last 30 days yet.</p>';
+    renderLeaderboard(lbRev);
     var tickItems=txs.filter(function(t){return t.cls.kind==="live"&&PRICE_SET[t.raw];}).slice(0,12).map(function(t){return '<span>'+primaryName(t.raw)+' <b>+'+fmtAmt(t.amount)+'</b> · '+timeAgo(t.ts)+'</span>';}).join("");
     document.getElementById("ticker").innerHTML=tickItems?tickItems+tickItems:'<span>Watching Base for the next payment…</span>';
 
