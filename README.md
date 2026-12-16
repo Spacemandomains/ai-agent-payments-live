@@ -8,7 +8,7 @@ Wilfred Lee's public showcase page for his AI agents: a Marc Lou-style one-pager
 
 ## How it works
 
-`index.html` is fully self-contained (the profile photo is inlined). In the browser it queries public Base JSON-RPC endpoints (publicnode, mainnet.base.org, dRPC, MeowRPC, Tenderly gateway — rotating on failure) for USDC `Transfer` events and the balance of the agents' shared payout wallet, and renders them. No backend, no API keys, no build step.
+`dashboard.html` is fully self-contained (the profile photo is inlined) and is served at `/` by `api/home.js`, which injects the server-computed outside-sales counter into the HTML (CDN-cached, s-maxage=120) so first paint shows the real last-known total instead of counting up from the baseline. In the browser it queries public Base JSON-RPC endpoints (publicnode, mainnet.base.org, dRPC, MeowRPC, Tenderly gateway — rotating on failure) for USDC `Transfer` events and the balance of the agents' shared payout wallet, and renders them. No backend, no API keys, no build step.
 
 Amounts are a hint to which agent was paid: several agents share prices and a single payout wallet.
 

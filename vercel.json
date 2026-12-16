@@ -1,1 +1,15 @@
-{"$schema": "https://openapi.vercel.sh/vercel.json", "buildCommand": null, "framework": null, "outputDirectory": ".", "functions": {"api/payments.js": {"maxDuration": 60}, "api/payment-log.js": {"maxDuration": 30}}}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": null,
+  "framework": null,
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/", "destination": "/api/home" },
+    { "source": "/index.html", "destination": "/api/home" }
+  ],
+  "functions": {
+    "api/home.js": { "maxDuration": 30, "includeFiles": "dashboard.html" },
+    "api/payments.js": { "maxDuration": 60 },
+    "api/payment-log.js": { "maxDuration": 30 }
+  }
+}
