@@ -370,7 +370,8 @@ var AGENTS=[
  {id:"tokenprice",icon:"💲", name:"Token Price",      desc:"Live USD token price by contract address",                  badge:"$0.002/call", amounts:[2000]},
  {id:"liquidations",icon:"💧",name:"Liquidations",    desc:"Crypto liquidation flow by coin, live",                     badge:"$0.003/call", amounts:[3000,10000]},
  {id:"stockquote",icon:"📈", name:"Stock Quote",       desc:"Live stock quotes, batch up to 10 tickers",                 badge:"$0.002/call", amounts:[2000]},
- {id:"flightstatus",icon:"✈️",name:"AI Wilf — Flight Status", desc:"Live flight status by flight number · #1 in Bazaar for “flight status tracker”", badge:"$0.005/call", amounts:[5000]}
+ {id:"flightstatus",icon:"✈️",name:"AI Wilf — Flight Status", desc:"Live flight status by flight number · #1 in Bazaar for “flight status tracker”", badge:"$0.005/call", amounts:[5000]},
+ {id:"blacktothefilm",icon:"🎬",name:"Black to the Film", desc:"Finds forgotten public-domain films for tonight — 520 verified titles, picks with stream links", badge:"from $0.01/call", amounts:[], url:"https://blacktothefilm.vercel.app/", status:"Live at blacktothefilm.vercel.app"}
 ];
 function agentNamesFor(raw){
   var names=[];
@@ -492,7 +493,7 @@ function flatDaily(){ var a=[]; for(var i=0;i<30;i++) a.push(0); return a; }
 var cardsEl=document.getElementById("cards");
 cardsEl.innerHTML=AGENTS.map(function(a){
   return '<article class="card">'
-    +'<div class="cardTop"><span class="cardIcon" aria-hidden="true">'+a.icon+'</span><span class="cardName">'+a.name+'</span><span class="pricePill">'+a.badge+'</span></div>'
+    +'<div class="cardTop"><span class="cardIcon" aria-hidden="true">'+a.icon+'</span><span class="cardName">'+(a.url?'<a href="'+a.url+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+a.name+' ↗</a>':a.name)+'</span><span class="pricePill">'+a.badge+'</span></div>'
     +'<p class="cardDesc">'+a.desc+'</p>'
     +'<div class="cardStatus"><span class="statusDot" id="dot-'+a.id+'"></span><span id="status-'+a.id+'">Checking for payments…</span></div>'
     +'<div id="spark-'+a.id+'">'+sparkSVG(flatDaily())+'</div>'
@@ -514,7 +515,7 @@ function updateAgents(txs, nowTs){
     document.getElementById("spark-"+a.id).innerHTML=sparkSVG(daily,dailyCalls);
     var dot=document.getElementById("dot-"+a.id), st=document.getElementById("status-"+a.id);
     if(last){ dot.classList.add("on"); st.textContent=(agentNamesFor(last.raw).length>1 ? "Last payment at this price "+fmtAmt(last.amount)+" · "+timeAgo(last.ts)+" (shared price)" : "Last paid "+fmtAmt(last.amount)+" · "+timeAgo(last.ts)); }
-    else { dot.classList.remove("on"); st.textContent=a.amounts.length? "No payment in the last 30 days yet" : "No on-chain chart for this one yet"; }
+    else { dot.classList.remove("on"); st.textContent=a.status||(a.amounts.length? "No payment in the last 30 days yet" : "No on-chain chart for this one yet"); if(a.status) dot.classList.add("on"); }
   });
 }
 
