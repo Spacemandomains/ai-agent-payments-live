@@ -480,7 +480,7 @@ var AGENTS=[
  {id:"liquidations",icon:"💧",name:"Liquidations",    desc:"Crypto liquidation flow by coin, live",                     badge:"$0.003/call", amounts:[3000,10000]},
  {id:"stockquote",icon:"📈", name:"Stock Quote",       desc:"Live stock quotes, batch up to 10 tickers",                 badge:"$0.002/call", amounts:[2000]},
  {id:"flightstatus",icon:"✈️",name:"AI Wilf — Flight Status", desc:"Live flight status by flight number · #1 in Bazaar for “flight status tracker”", badge:"$0.005/call", amounts:[5000]},
- {id:"blacktothefilm",icon:"🎬",name:"Black to the Film", desc:"Finds forgotten public-domain films for tonight — 520 verified titles, picks with stream links", badge:"from $0.01/call", amounts:[], url:"https://blacktothefilm.vercel.app/", status:"Live at blacktothefilm.vercel.app"}
+ {id:"blacktothefilm",icon:"🎬",name:"Black to the Film", desc:"Finds forgotten public-domain films for tonight — 520 verified titles, picks with stream links", badge:"from $0.01/call", amounts:[], status:"No payment yet · settles on Solana"}
 ];
 function agentNamesFor(raw){
   var names=[];
@@ -624,7 +624,7 @@ function updateAgents(txs, nowTs){
     document.getElementById("spark-"+a.id).innerHTML=sparkSVG(daily,dailyCalls);
     var dot=document.getElementById("dot-"+a.id), st=document.getElementById("status-"+a.id);
     if(last){ dot.classList.add("on"); st.textContent=(agentNamesFor(last.raw).length>1 ? "Last payment at this price "+fmtAmt(last.amount)+" · "+timeAgo(last.ts)+" (shared price)" : "Last paid "+fmtAmt(last.amount)+" · "+timeAgo(last.ts)); }
-    else { dot.classList.remove("on"); st.textContent=a.status||(a.amounts.length? "No payment in the last 30 days yet" : "No on-chain chart for this one yet"); if(a.status) dot.classList.add("on"); }
+    else { dot.classList.remove("on"); st.textContent=a.status||(a.amounts.length? "No payment in the last 30 days yet" : "No on-chain chart for this one yet"); if(a.statusOn) dot.classList.add("on"); }
   });
 }
 
