@@ -193,7 +193,9 @@ module.exports = async (req, res) => {
     payments = payments.map((p) => ({ ...p, ts: tsByBlock[p.bn] || null }));
 
     // Staggered TTLs so segment expiries never bunch into one burst.
-    const ttl = seg === 0 ? 120 : seg === 1 ? 900 : 3600 + seg * 300;
+    // Seg 0 is today: 30s TTL so a page launch shows the current
+    // outside-sales number (Wilfred, Dec 16), not a minutes-old one.
+    const ttl = seg === 0 ? 30 : seg === 1 ? 900 : 3600 + seg * 300;
     res.setHeader(
       "Cache-Control",
       `public, s-maxage=${ttl}, stale-while-revalidate=86400`

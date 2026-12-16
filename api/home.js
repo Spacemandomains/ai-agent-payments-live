@@ -6,9 +6,11 @@
 // First paint must show the real last-known total, never a low
 // placeholder. So "/" rewrites here: this function computes the
 // outside-sales counter from the same CDN-cached /api/payments
-// segments the client uses, injects it into the HTML, and the whole
-// response is CDN-cached (s-maxage=120, stale-while-revalidate a day),
-// so visitors get instant HTML with a counter at most ~2 minutes old.
+// segments the client uses and injects it into the HTML. The response
+// itself is NOT CDN-cached (Wilfred, Dec 16: "the current number at
+// the time the page is launched") — every launch recomputes from the
+// segments, and seg 0 (today) refreshes every 30s, so first paint is
+// the current total, never a minutes-old cached page.
 // The client still refreshes live and can only move the number up
 // from the injected floor until a full 30-segment load completes.
 //
@@ -69,15 +71,12 @@ async function fetchSegment(origin, seg) {
 }
 
 async function computeCounter(origin) {
-  // Batches of 6: segments are CDN-cached with staggered TTLs, so this
-  // is normally 30 cache hits; batching keeps a cold cache from
-  // bursting 30 segment scans at once.
-  const segs = [];
-  for (let i = 0; i < 30; i += 6) {
-    const batch = [];
-    for (let s = i; s < Math.min(i + 6, 30); s++) batch.push(fetchSegment(origin, s));
-    segs.push(...(await Promise.all(batch)));
-  }
+  // All 30 in parallel: segments are CDN-cached with staggered TTLs
+  // (stale-while-revalidate), so this is normally 30 cache hits and
+  // first paint stays fast even though the page itself is uncached.
+  const segs = await Promise.all(
+    Array.from({ length: 30 }, (_, s) => fetchSegment(origin, s))
+  );
   const seen = new Set();
   let counter = BASELINE_USD;
   for (const j of segs) {
@@ -137,10 +136,8 @@ module.exports = async (req, res) => {
     .replace(/(id="wBalance"[^>]*>)[^<]*(<)/, (m, a, b) => a + text + b);
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");
-  res.setHeader(
-    "Cache-Control",
-    "public, s-maxage=120, stale-while-revalidate=86400"
-  );
+  // No CDN cache on the page: every launch recomputes the counter.
+  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=0, must-revalidate");
   res.setHeader("X-Outside-Counter", String(counter));
   res.status(200).send(html);
 };
