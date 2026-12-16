@@ -227,6 +227,115 @@ html[data-hatch-view="widget"] #widget{display:block;padding:6px}
 .wcard .wb{font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:4px 0}
 .wcard .ws{font-size:11.5px;color:#404040;line-height:1.4}
 html[data-hatch-size="small"] .wcard .wb{font-size:23px}
+
+/* ============================================================
+   Broadcast fit mode (Dec 16, 2026): one responsive page that
+   fits the FULL dashboard with no scrolling in a vertical
+   1080x1920 OBS browser source AND horizontal 1920x1080.
+   Large portrait/landscape viewports get a vmin-scaled compact
+   layout; phones/small windows keep the scrollable layout.
+   ============================================================ */
+@media (orientation:portrait) and (min-width:700px) and (min-height:1000px),
+       (orientation:landscape) and (min-width:1200px) and (min-height:700px){
+  html,body{height:100dvh;overflow:hidden}
+  body{font-size:1.6vmin}
+  .page{max-width:none;width:100vw;height:100dvh;margin:0;padding:1.6vmin 1.6vw;gap:1.4vmin 1.6vw;overflow:hidden}
+  main{display:grid;min-height:0;min-width:0}
+  /* condensed shared pieces */
+  .foot,.newsletterSection,.devSection{display:none!important}
+  .heroCounter,.chartPanel,.panel{margin:0!important;padding:1.4vmin 1.4vw!important;border-radius:1.6vmin}
+  .heroCounter #outsideCounter{font-size:5.2vmin!important}
+  .heroCounter p{font-size:1.45vmin!important;line-height:1.4;margin-top:.6vmin!important}
+  .kpis{margin:0;gap:.9vw}
+  .kpi{padding:1.1vmin 1vw;border-radius:1.4vmin}
+  .kpi .kl{font-size:1.05vmin}.kpi .kv{font-size:2.7vmin;margin-top:.2vmin}.kpi .ks{font-size:1.15vmin}
+  .tickerWrap{margin:0;padding:.8vmin 0}
+  .ticker{font-size:1.4vmin}
+  .chartPanel .chartLegend{font-size:1.35vmin;margin:.4vmin 0}
+  #heroChart{height:18.8vmin}
+  #heroChart svg{width:100%;height:100%}
+  #heroChartNote{font-size:1.25vmin!important;line-height:1.35;margin-top:.5vmin!important}
+  .panel h3{font-size:1.7vmin}
+  .panel .psub{font-size:1.25vmin;margin-bottom:.8vmin}
+  #dailyBars{height:12vmin}
+  #dailyBars svg{width:100%;height:100%}
+  .lbRow{grid-template-columns:2.2vw minmax(9vw,1fr) 1.2fr 9vw;gap:.8vw;padding:.55vmin 0;font-size:1.45vmin}
+  .lbTrack{height:1vmin}
+  .secHead{padding-bottom:.6vmin;margin-bottom:.9vmin}
+  .secHead h2{font-size:1.8vmin}.secHead .count{font-size:1.4vmin}
+  .cards{gap:.7vmin .7vw}
+  .card{padding:.9vmin .8vw;border-radius:1.3vmin;border-top-width:.35vmin}
+  .card:hover{transform:none}
+  .cardTop{gap:.3vmin .5vw;flex-wrap:wrap}
+  .cardIcon{font-size:2vmin;width:auto}
+  .cardName{font-size:1.5vmin;line-height:1.15;flex:1 1 55%}
+  .pricePill{font-size:1.1vmin;padding:.25vmin .6vw;margin-left:0}
+  .cardDesc{display:none}
+  .cardStatus{font-size:1.15vmin;margin-top:.5vmin;min-height:0;line-height:1.3}
+  .cardStatus span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .statusDot{margin-top:.45vmin}
+  .card>div[id^="spark-"]{display:none}
+  .feedSection{margin-top:0}
+  .feed{gap:.6vmin}
+  .payRow{padding:.8vmin 1vw;border-radius:1.2vmin;flex-wrap:nowrap}
+  .payRow .pMain{font-size:1.4vmin;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto}
+  .payRow .pWhen{font-size:1.2vmin}
+  .payRow .pTx{font-size:1.2vmin;min-height:0;padding:0;margin:0}
+  .tag{font-size:1vmin;padding:.3vmin .6vw}
+  .waiting{padding:1.6vmin}
+  .credit{margin:0!important;font-size:1.25vmin!important;line-height:1.35}
+  /* profile compact */
+  .profile .intro,.profile>p[style*="font-size:13px"]{display:none}
+  .liveRow{font-size:1.35vmin;margin:.8vmin 0 .3vmin}
+  .updated{font-size:1.2vmin}
+  .socials a{width:3.6vmin!important;height:3.6vmin!important}
+  .profile a[href*="thesellingagent"],.profile a[href="/newsletter.html"]{font-size:1.45vmin!important;padding:1vmin 1.4vw!important}
+}
+/* ---------- vertical 1080x1920 ---------- */
+@media (orientation:portrait) and (min-width:700px) and (min-height:1000px){
+  .page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:1.2vmin 1.6vw}
+  .profile{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:repeat(5,auto);align-items:center;column-gap:3vw}
+  .avatar{width:8.5vmin;height:8.5vmin;grid-row:span 5}
+  .profile h1{font-size:3.6vmin;margin:0}
+  .location{font-size:1.5vmin;margin:.2vmin 0}
+  .profile>p[style*="19px"]{font-size:2.1vmin!important;margin:0!important}
+  .profile>.ctaRow{grid-column:3;grid-row:1/span 5;margin:0!important;flex-direction:column;align-items:stretch}
+  .socials{grid-column:2;margin:.6vmin 0 0!important}
+  .liveRow{grid-column:2}
+  .updated{grid-column:2}
+  main{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto auto auto auto;gap:.9vmin 1.6vw;align-content:space-between}
+  .heroCounter,.kpis,.tickerWrap,.chartPanel,.agentsSection,.feedSection,.credit{grid-column:1/-1}
+  .dailyPanel{grid-column:1}.lbPanel{grid-column:2}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feed .payRow:nth-child(n+3){display:none}
+}
+/* ---------- horizontal 1920x1080 ---------- */
+@media (orientation:landscape) and (min-width:1200px) and (min-height:700px){
+  .page{grid-template-columns:15.5vw minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .profile{position:static;overflow:hidden}
+  .avatar{width:9vmin;height:9vmin}
+  .profile h1{font-size:3.4vmin;margin:1.2vmin 0 .4vmin}
+  .location{font-size:1.5vmin;margin-bottom:.8vmin}
+  .profile>p[style*="19px"]{font-size:2vmin!important;margin:.4vmin 0!important}
+  .profile>.ctaRow{margin:1.2vmin 0 .4vmin!important;gap:.7vmin!important}
+  .socials{margin:1vmin 0 .2vmin!important;gap:.5vw!important}
+  main{grid-template-columns:1.12fr .88fr;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:1.1vmin 1.2vw;align-content:space-between}
+  .heroCounter{grid-column:1;grid-row:1}
+  .kpis{grid-column:1;grid-row:2;grid-template-columns:repeat(4,1fr)}
+  .tickerWrap{grid-column:1;grid-row:3}
+  .chartPanel{grid-column:1;grid-row:4;overflow:hidden}
+  .dailyPanel{grid-column:2;grid-row:1}
+  .lbPanel{grid-column:2;grid-row:2}
+  .feedSection{grid-column:2;grid-row:3/span 2}
+  .agentsSection{grid-column:1/-1;grid-row:5}
+  .credit{grid-column:1/-1;grid-row:6}
+  main{grid-template-rows:auto auto auto minmax(0,1fr) auto auto}
+  #heroChart{height:19vmin}
+  #dailyBars{height:11.5vmin}
+  .cards{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .feed .payRow:nth-child(n+6){display:none}
+}
 </style>
 </head>
 <body>
@@ -239,9 +348,9 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     <p class="location"><span aria-hidden="true">📍</span> Houston, Texas</p>
     <p style="font-size:19px;font-weight:900;letter-spacing:-.02em;margin:2px 0 8px">I build selling agents.</p>
     <p class="intro">I built companies from zero. Now I build <b>AI agents that sell</b> — and get paid per call in <b>USDC on Base</b>. No signup, no invoices — they just get paid.</p>
-    <p class="intro" style="font-size:14.5px;color:var(--grey)"><b style="color:var(--ink)">52 agents</b> listed in discovery · <b style="color:var(--ink)">20 live</b> on this page · every payment below verified on-chain, live.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 4px">
-      <a href="https://paypal-services-store.vercel.app/products/selling-agent" target="_blank" rel="noopener" style="display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:13px 22px;border-radius:999px">Build my selling agent →</a>
+    <p class="intro" style="font-size:14.5px;color:var(--grey)"><b style="color:var(--ink)">52 agents</b> listed in discovery · <b style="color:var(--ink)">21 live</b> on this page · every payment below verified on-chain, live.</p>
+    <div class="ctaRow" style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 4px">
+      <a href="https://thesellingagent.vercel.app/products/selling-agent" target="_blank" rel="noopener" style="display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:13px 22px;border-radius:999px">Build my selling agent →</a>
       <a href="/newsletter.html" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:var(--ink);border:1.5px solid var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:12px 22px;border-radius:999px">Read the Letter</a>
     </div>
     <p style="font-size:13px;color:var(--grey2);margin:8px 0 0">The Selling Agent: demo closer + 5-touch follow-up. $499 setup + first month, then $199/month.</p>
@@ -259,7 +368,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   <!-- ======= CONTENT (right) ======= -->
   <main>
 
-        <section aria-label="Outside endpoint sales counter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
+        <section class="heroCounter" aria-label="Outside endpoint sales counter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
       <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px">🧾 Outside sales · all time · built from zero</div>
       <div id="outsideCounter" style="font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1.05">$0.275</div>
       <p style="color:var(--grey);margin:8px 0 0;font-size:14.5px;line-height:1.55">Started at $0. This is what outside buyers have actually paid my agents, per call — watch it grow every day. Outside FirstCall jobs count; my own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded. Counted from the Base chain, starting from the audited total on Dec 12, 2026.</p>
@@ -273,7 +382,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     </div>
     <div class="tickerWrap" aria-label="Live payment ticker"><div class="ticker" id="ticker"><span>Watching Base for the next payment…</span></div></div>
 
-    <section aria-label="Outside sales and paid calls chart" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
+    <section class="chartPanel" aria-label="Outside sales and paid calls chart" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
         <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2)">📈 Outside sales · last 30 days</div>
         <div style="font-size:12.5px;font-weight:700;color:var(--green)"><span class="pulseDot" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>LIVE · updates every 2 minutes</div>
@@ -283,11 +392,11 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
       <p id="heroChartNote" style="color:var(--grey);margin:6px 0 0;font-size:13.5px;line-height:1.55">Outside buyers only. My own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance.</p>
     </section>
 
-    <section class="panel" aria-label="Daily outside revenue"><h3>Daily outside revenue</h3><p class="psub">Last 30 days · today highlighted · outside buyers only</p><div id="dailyBars"><p style="color:var(--grey)">Loading…</p></div></section>
-    <section class="panel" aria-label="Agent leaderboard"><h3>Today's top agents</h3><p class="psub">The four agents with the most outside payments today (Central Time), ranked by payment count — highest is #1. Resets daily at midnight CT.</p><div id="leaderboard"><p style="color:var(--grey)">Loading…</p></div></section>
+    <section class="panel dailyPanel" aria-label="Daily outside revenue"><h3>Daily outside revenue</h3><p class="psub">Last 30 days · today highlighted · outside buyers only</p><div id="dailyBars"><p style="color:var(--grey)">Loading…</p></div></section>
+    <section class="panel lbPanel" aria-label="Agent leaderboard"><h3>Today's top agents</h3><p class="psub">The four agents with the most outside payments today (Central Time), ranked by payment count — highest is #1. Resets daily at midnight CT.</p><div id="leaderboard"><p style="color:var(--grey)">Loading…</p></div></section>
 
-    <section aria-label="My AI agents">
-      <div class="secHead"><h2>My AI Agents</h2><span class="count">20</span></div>
+    <section class="agentsSection" aria-label="My AI agents">
+      <div class="secHead"><h2>My AI Agents</h2><span class="count">21</span></div>
       <div class="cards" id="cards"></div>
     </section>
 
@@ -301,14 +410,14 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     <p class="foot">
       How to read this: the green chart on each card is that agent's daily payments ($) over the last 30 days; the big green chart is cumulative outside sales, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Test and monitoring payments are filtered out. Payments tagged <b>FirstCall</b> are purchases made by Wilfred's FirstCall agent — the agent that buys a new service's first call — shown under their own label. Data is scanned from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) by a cached server check shared by all visitors — no API key, nothing made up. Cards whose price is shared with other agents say so instead of claiming a payment. Times are Chicago time.
     </p>
-    <section aria-label="Newsletter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:28px 0 4px">
+    <section class="newsletterSection" aria-label="Newsletter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:28px 0 4px">
       <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px">📰 The Wilfred Lee Letter · Issue #4</div>
       <div style="font-size:21px;font-weight:900;letter-spacing:-.01em;margin-bottom:6px">45 Listings, One Catalog <span style="font-size:13px;color:var(--grey2);font-weight:700">(52 now)</span></div>
       <p style="color:var(--grey);margin:0 0 14px">My AI agent work, services, courses, and building services in one letter — Holiday Forever, Agent Menu, Cleaner Contacts, and custom agent builds.</p>
       <a href="/newsletter.html" target="_blank" rel="noopener" style="display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:11px 20px;border-radius:999px">Read the newsletter →</a>
     </section>
 
-    <section aria-label="For developers" style="background:#111827;border-radius:18px;padding:22px 24px;margin:28px 0 4px"><div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px">🛠️ For Developers</div><div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:6px">Build these into your agent</div><p style="color:#9ca3af;margin:0 0 14px;font-size:14.5px">Every service below is pay-per-call in USDC on Base via x402 — no API key, no account, no signup. Your agent pays, the answer comes back. Send a request, get a 402 with the price, pay, resend.</p><pre style="background:#0b1220;color:#a7f3d0;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.6;overflow-x:auto;margin:0 0 14px"><code># Pay-per-call, no API key. First call returns HTTP 402
+    <section class="devSection" aria-label="For developers" style="background:#111827;border-radius:18px;padding:22px 24px;margin:28px 0 4px"><div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px">🛠️ For Developers</div><div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:6px">Build these into your agent</div><p style="color:#9ca3af;margin:0 0 14px;font-size:14.5px">Every service below is pay-per-call in USDC on Base via x402 — no API key, no account, no signup. Your agent pays, the answer comes back. Send a request, get a 402 with the price, pay, resend.</p><pre style="background:#0b1220;color:#a7f3d0;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.6;overflow-x:auto;margin:0 0 14px"><code># Pay-per-call, no API key. First call returns HTTP 402
 # with x402 payment instructions — your agent pays in
 # USDC on Base and retries. That's the whole integration.
 curl -X POST https://x402-web-reader.vercel.app/api/read \
