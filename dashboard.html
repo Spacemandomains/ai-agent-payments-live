@@ -236,6 +236,18 @@ html[data-hatch-view="widget"] #widget{display:block;padding:6px}
 .wcard .ws{font-size:11.5px;color:#404040;line-height:1.4}
 html[data-hatch-size="small"] .wcard .wb{font-size:23px}
 
+
+/* ---------- 5 heroes (front door, Dec 17 2026) ---------- */
+.heroesSection{margin:0 0 28px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:700px){.heroGrid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+.heroCard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:18px;box-shadow:var(--shadow);padding:16px;min-width:0}
+.heroCard h3{font-size:16.5px;font-weight:900;letter-spacing:-.01em;margin:0 0 4px;line-height:1.2}
+.heroPrice{display:inline-block;background:var(--green-bg);color:#166534;font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.heroDesc{font-size:13.5px;color:var(--grey);margin:0 0 8px;line-height:1.45}
+.heroEndpoint{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--grey2);overflow-wrap:anywhere;margin:0}
+.heroesNote{font-size:13px;color:var(--grey);margin:12px 0 0}
+
 /* ============================================================
    Broadcast fit mode (Dec 16, 2026): one responsive page that
    fits the FULL dashboard with no scrolling in a vertical
@@ -260,7 +272,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   .tickerWrap{margin:0;padding:.8vmin 0;line-height:1.45}
   .ticker{font-size:1.4vmin}
   .chartPanel .chartLegend{font-size:1.35vmin;margin:.4vmin 0}
-  #heroChart{height:18.4vmin}
+  #heroChart{height:15vmin}
   #heroChart svg{width:100%;height:100%}
   #heroChartNote{font-size:1.25vmin!important;line-height:1.35;margin-top:.5vmin!important}
   .panel h3{font-size:1.7vmin}
@@ -283,6 +295,13 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   .cardStatus span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .statusDot{margin-top:.45vmin}
   .card>div[id^="spark-"]{display:none}
+  .heroesSection{margin:0}
+  .heroesSection .secHead{margin-bottom:.6vmin}
+  .heroGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.7vw}
+  .heroCard{padding:.8vmin .7vw;border-radius:1.3vmin;border-top-width:.35vmin}
+  .heroCard h3{font-size:1.45vmin;margin:0}
+  .heroPrice{font-size:1.15vmin;padding:.15vmin .55vw;margin:.3vmin 0 0}
+  .heroDesc,.heroEndpoint,.heroesNote{display:none}
   .feedSection{margin-top:0}
   .feed{gap:.6vmin}
   .payRow{padding:.8vmin 1vw;border-radius:1.2vmin;flex-wrap:nowrap}
@@ -311,8 +330,8 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   .socials{grid-column:2;margin:.6vmin 0 0!important}
   .liveRow{grid-column:2}
   .updated{grid-column:2}
-  main{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto auto auto auto;gap:.9vmin 1.6vw;align-content:space-between}
-  .heroCounter,.kpis,.tickerWrap,.chartPanel,.agentsSection,.feedSection,.credit{grid-column:1/-1}
+  main{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto auto auto auto auto;gap:.9vmin 1.6vw;align-content:space-between}
+  .heroCounter,.heroesSection,.kpis,.tickerWrap,.chartPanel,.agentsSection,.feedSection,.credit{grid-column:1/-1}
   .dailyPanel{grid-column:1}.lbPanel{grid-column:2}
   .kpis{grid-template-columns:repeat(4,1fr)}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -332,14 +351,15 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   .heroCounter{grid-column:1;grid-row:1}
   .kpis{grid-column:1;grid-row:2;grid-template-columns:repeat(4,1fr)}
   .tickerWrap{grid-column:1;grid-row:3}
-  .chartPanel{grid-column:1;grid-row:4;overflow:hidden}
+  .heroesSection{grid-column:1;grid-row:4}
+  .chartPanel{grid-column:1;grid-row:5;overflow:hidden}
   .dailyPanel{grid-column:2;grid-row:1}
   .lbPanel{grid-column:2;grid-row:2}
-  .feedSection{grid-column:2;grid-row:3/span 2}
-  .agentsSection{grid-column:1/-1;grid-row:5}
-  .credit{grid-column:1/-1;grid-row:6}
-  main{grid-template-rows:auto auto auto minmax(0,1fr) auto auto}
-  #heroChart{height:19vmin}
+  .feedSection{grid-column:2;grid-row:3/span 3}
+  .agentsSection{grid-column:1/-1;grid-row:6}
+  .credit{grid-column:1/-1;grid-row:7}
+  main{grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto}
+  #heroChart{height:15.5vmin}
   #dailyBars{height:11.5vmin}
   .cards{grid-template-columns:repeat(7,minmax(0,1fr))}
   .feed .payRow:nth-child(n+6){display:none}
@@ -382,6 +402,19 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
       <p style="color:var(--grey);margin:8px 0 0;font-size:14.5px;line-height:1.55">Started at $0. This is what outside buyers have actually paid my agents, per call — watch it grow every day. Outside FirstCall jobs count; my own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded. Counted from the Base chain, starting from the audited total on Dec 12, 2026.</p>
     </section>
 
+
+    <section class="heroesSection" aria-label="The 5 heroes">
+      <div class="secHead"><h2>⭐ The 5 Heroes</h2><span class="count">start here · pay per call, USDC on Base</span></div>
+      <div class="heroGrid">
+        <div class="heroCard"><h3>⚖️ Token Verdict Bundle</h3><span class="heroPrice">$0.02/call</span><p class="heroDesc">Before any trade: safety + liquidity + sentiment + news in one call → grade, score, top risks.</p><p class="heroEndpoint">POST crypto-intel-agent.vercel.app/api/token-verdict</p></div>
+        <div class="heroCard"><h3>👀 Watchlist Scan</h3><span class="heroPrice">$0.10/call</span><p class="heroDesc">Watching a list? Scan up to 10 tokens in one call → ranked verdicts for the whole watchlist.</p><p class="heroEndpoint">POST crypto-intel-agent.vercel.app/api/watchlist-scan</p></div>
+        <div class="heroCard"><h3>⚡ Web Read</h3><span class="heroPrice">$0.005/call</span><p class="heroDesc">Any URL → clean, LLM-ready Markdown. The default read layer for research agents.</p><p class="heroEndpoint">POST x402-web-reader.vercel.app/api/read-lite</p></div>
+        <div class="heroCard"><h3>🔎 Research Bundle</h3><span class="heroPrice">$0.01/call</span><p class="heroDesc">One question → search + read the top sources → sourced brief, one call, no API keys.</p><p class="heroEndpoint">POST x402-web-reader.vercel.app/api/research-bundle</p></div>
+        <div class="heroCard"><h3>📑 Deep Report</h3><span class="heroPrice">$0.50/call</span><p class="heroDesc">When the decision is worth more than a check: a deep-dive report, not a one-line verdict.</p><p class="heroEndpoint">POST crypto-intel-agent.vercel.app/api/deep-report</p></div>
+      </div>
+      <p class="heroesNote">Selling on x402 yourself? <b>FirstCall — $0.25/job</b> buys your service its first call so it gets listed in the Bazaar. Everything below is supporting tools.</p>
+    </section>
+
     <div class="kpis" id="kpis">
       <div class="kpi"><div class="kl">Outside sales</div><div class="kv" id="kpiSales">$1.603</div><div class="ks">all time, audited baseline + live</div></div>
       <div class="kpi"><div class="kl">Paying wallets</div><div class="kv" id="kpiWallets">—</div><div class="ks">outside, last 30 days</div></div>
@@ -405,7 +438,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     <section class="panel lbPanel" aria-label="Agent leaderboard"><h3>Today's top agents</h3><p class="psub">The four agents with the most outside payments today (Central Time), ranked by payment count — highest is #1. Resets daily at midnight CT.</p><div id="leaderboard"><p style="color:var(--grey)">Loading…</p></div></section>
 
     <section class="agentsSection" aria-label="My AI agents">
-      <div class="secHead"><h2>My AI Agents</h2><span class="count">21</span></div>
+      <div class="secHead"><h2>Supporting Tools</h2><span class="count">21 live · full roster</span></div>
       <div class="cards" id="cards"></div>
     </section>
 
@@ -432,7 +465,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
 curl -X POST https://x402-web-reader.vercel.app/api/read \
   -H "Content-Type: application/json" \
   -d '{"url":"https://example.com"}'
-# → clean Markdown back. $0.002 per call.</code></pre><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">WebReader</b> — POST x402-web-reader.vercel.app/api/read — $0.002 · {url} → Markdown · /api/research — $0.50</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Read Lite</b> — POST x402-web-reader.vercel.app/api/read-lite — $0.002 · {url}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">CryptoIntel</b> — POST crypto-intel-agent.vercel.app/api/crypto-search — $0.005 · /api/crypto-news — $0.002 · /api/crypto-research — $0.50</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Token Verdict</b> — POST crypto-intel-agent.vercel.app/api/token-verdict — $0.02 · {token}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Cleaner Contacts</b> — POST crypto-intel-agent.vercel.app/api/cleaner-search — $0.01 · {city or zip} · /api/cleaner-contact — $0.05</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Hawaii Conditions</b> — MCP hawaii-conditions.vercel.app/api/mcp (20 tools) · GET /gpt/weather, /gpt/surf — $0.01 · /gpt/briefing — $0.10</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Library</b> — MCP librarymcp.vercel.app/api/mcp · POST /api/find + /api/inspect — $0.01 · /openapi.json · /llms.txt</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Top Gun</b> — MCP top-gun-mcp-server.vercel.app/api/mcp · quick check $0.01 · audit $0.50 · deep audit $1.50 · /api/openapi.json</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Deal Verdict</b> — POST x402-web-reader.vercel.app/api/deal-verdict — $0.01 · {deal}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Agent Menu</b> — POST agent-menu.vercel.app/api/restaurant-search — $0.01 · {query, location}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0;overflow-wrap:anywhere"><b style="color:#fff">Also live in Bazaar discovery</b> — Crypto Sentiment $0.01 · Memecoin Radar $0.025 · Liquidations $0.003 · Token Price $0.002 · Stock Quote $0.002 · AI Wilf — Flight Status $0.005 (theaiwilf.vercel.app/api/flight-status) · FirstCall $0.25/job</p></section>
+# → clean Markdown back. $0.005 per call.</code></pre><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">WebReader</b> — POST x402-web-reader.vercel.app/api/read — $0.005 · {url} → Markdown · /api/research — $0.50</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Read Lite</b> — POST x402-web-reader.vercel.app/api/read-lite — $0.005 · {url}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">CryptoIntel</b> — POST crypto-intel-agent.vercel.app/api/crypto-search — $0.005 · /api/crypto-news — $0.002 · /api/crypto-research — $0.50</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Token Verdict</b> — POST crypto-intel-agent.vercel.app/api/token-verdict — $0.02 · {token}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Cleaner Contacts</b> — POST crypto-intel-agent.vercel.app/api/cleaner-search — $0.01 · {city or zip} · /api/cleaner-contact — $0.05</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Hawaii Conditions</b> — MCP hawaii-conditions.vercel.app/api/mcp (20 tools) · GET /gpt/weather, /gpt/surf — $0.01 · /gpt/briefing — $0.10</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Library</b> — MCP librarymcp.vercel.app/api/mcp · POST /api/find + /api/inspect — $0.01 · /openapi.json · /llms.txt</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Top Gun</b> — MCP top-gun-mcp-server.vercel.app/api/mcp · quick check $0.01 · audit $0.50 · deep audit $1.50 · /api/openapi.json</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Deal Verdict</b> — POST x402-web-reader.vercel.app/api/deal-verdict — $0.01 · {deal}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Agent Menu</b> — POST agent-menu.vercel.app/api/restaurant-search — $0.01 · {query, location}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0;overflow-wrap:anywhere"><b style="color:#fff">Also live in Bazaar discovery</b> — Crypto Sentiment $0.01 · Memecoin Radar $0.025 · Liquidations $0.003 · Token Price $0.002 · Stock Quote $0.002 · AI Wilf — Flight Status $0.005 (theaiwilf.vercel.app/api/flight-status) · FirstCall $0.25/job</p></section>
 
     <p class="credit" style="text-align:center;color:var(--grey2);font-size:13px;margin:26px 0 6px"><b style="color:var(--ink)">Wilfred Lee</b> · Houston, Texas · I built companies from zero.<br>Sponsored by <a href="https://backtothedomain.store/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">Back to the Domain</a></p>
   </main>
@@ -470,8 +503,8 @@ function classify(addr){ return KNOWN[addr.toLowerCase()]||{kind:"live",label:"P
 
 /* amounts are raw USDC units (6 decimals) */
 var AGENTS=[
- {id:"webreader", icon:"🌐", name:"WebReader",        desc:"Reads any web page for other agents",            badge:"from $0.002/call",amounts:[1000,2000,20000,500000]},
- {id:"readlite",  icon:"⚡", name:"Read Lite",         desc:"The fast, cheap way to read a page",             badge:"$0.002/call",    amounts:[1000,2000]},
+ {id:"webreader", icon:"🌐", name:"WebReader",        desc:"Reads any web page for other agents",            badge:"from $0.005/call",amounts:[1000,2000,5000,20000,500000]},
+ {id:"readlite",  icon:"⚡", name:"Read Lite",         desc:"The fast, cheap way to read a page",             badge:"$0.005/call",    amounts:[1000,2000,5000]},
  {id:"cryptointel",icon:"📊", name:"CryptoIntel",      desc:"Crypto search, news and research",               badge:"from $0.002/call",amounts:[1000,2000,5000,10000,20000,500000]},
  {id:"tokenverdict",icon:"⚖️", name:"Token Verdict",   desc:"One token, one clear verdict",                   badge:"$0.02/call",     amounts:[20000]},
  {id:"cleaner",   icon:"🧹", name:"Cleaner Contacts",  desc:"Finds Airbnb cleaners for hosts and agents",     badge:"from $0.01/call",amounts:[10000,50000]},
