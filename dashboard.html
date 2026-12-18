@@ -128,6 +128,9 @@ button{min-height:44px}
 .cardStatus span:last-child{min-width:0;overflow-wrap:break-word}
 .statusDot{width:7px;height:7px;border-radius:50%;background:#d4d4d4;flex:none;margin-top:5px}
 .statusDot.on{background:var(--green)}
+.killGate{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:2px 9px;line-height:1.35}
+.killGate.passed{color:#fff;background:#dc2626;border-color:#dc2626}
+.killGate.safe{color:#166534;background:#dcfce7;border-color:#86efac}
 .spark{margin-top:12px;width:100%;max-width:100%;height:64px;display:block}
 .spark .area{fill:var(--fill)}
 .spark .line{fill:none;stroke:#262626;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
@@ -314,6 +317,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   .cardStatus{font-size:1.15vmin;margin-top:.5vmin;min-height:0;line-height:1.3}
   .cardStatus span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .statusDot{margin-top:.45vmin}
+  .killGate{font-size:1vmin;margin-top:.4vmin;padding:.1vmin .7vmin;white-space:nowrap}
   .card>div[id^="spark-"]{display:none}
   .heroesSection{margin:0}
   .cadillac{grid-template-columns:minmax(0,1fr);gap:.5vmin;padding:1vmin 1.1vw;margin:0 0 .8vmin;border-radius:1.5vmin}
@@ -416,6 +420,16 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   #dailyBars{height:9.5vmin}
   .cards{grid-template-columns:repeat(8,minmax(0,1fr))}
   .feed .payRow:nth-child(n+4){display:none}
+  /* kill-gate badges room (Dec 18) */
+  .card{padding:.5vmin .6vw}
+  .cardName{font-size:1.25vmin}
+  .cardStatus{font-size:.95vmin;margin-top:.25vmin}
+  .killGate{font-size:.9vmin;margin-top:.3vmin}
+  .heroCard{padding:.45vmin .55vw}
+  .kpi{padding:.6vmin .8vw}
+  .cadStat{padding:.4vmin .6vw}
+  .cadMeta{font-size:1.05vmin}
+  main{gap:.6vmin 1.2vw!important}
 }
 </style>
 </head>
@@ -473,7 +487,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
           </div>
           <div class="cadMeta"><b>Target: 14 packs/day = $2,100/mo floor.</b> <span id="rpTarget">Today: 0 of 14 packs.</span></div>
           <div class="cadTrack"><div class="cadBar" id="rpBar"></div></div>
-          <p class="cadMeta">⏳ <b>Kill gate Dec 25, 2026:</b> <span id="rpGate">no outside pack sale by then = park it.</span> Sales tracked live from the payment ledger, endpoint-attributed.</p>
+          <p class="cadMeta">⏳ <b>Kill gate Jan 15, 2027</b> (four weeks from launch, resets with every outside sale): <span id="rpGate">no outside sale in four weeks = kill it.</span> Sales tracked live from the payment ledger, endpoint-attributed.</p>
           <p class="cadLinks"><a href="https://renderpack.vercel.app" target="_blank" rel="noopener">renderpack.vercel.app</a> · <a href="https://renderpack.vercel.app/skill.md" target="_blank" rel="noopener">Developer skill file</a> · <a href="https://renderpack.vercel.app/demo.mp4" target="_blank" rel="noopener">Demo clip</a></p>
         </div>
       </article>
@@ -598,7 +612,7 @@ var AGENTS=[
  {id:"stockquote",icon:"📈", name:"Stock Quote",       desc:"Live stock quotes, batch up to 10 tickers",                 badge:"$0.002/call", amounts:[2000]},
  {id:"flightstatus",icon:"✈️",name:"AI Wilf — Flight Status", desc:"Live flight status by flight number · #1 in Bazaar for “flight status tracker”", badge:"$0.005/call", amounts:[5000]},
  {id:"verdictx",icon:"🏆",name:"VerdictX Console", desc:"Token verdicts with grades + shareable cards — plus quests chaining the heroes: Dollar Run, 20 calls for $1.00", badge:"$0.02/call · quests", amounts:[], status:"Quests live · Founding badge · Dollar Run $1.00/20", statusOn:true, url:"https://verdictxconsole.vercel.app/quests"},
- {id:"renderpack",icon:"🎬",name:"RenderPack 👑", desc:"Cadillac product: $5 credit packs for AI agents — 5 clips with audio or 200 images, failures refund, agents refill themselves", badge:"$5/pack · Cadillac", amounts:[5000000], status:"Cadillac product · kill gate Dec 25", statusOn:true, url:"https://renderpack.vercel.app"},
+ {id:"renderpack",icon:"🎬",name:"RenderPack 👑", desc:"Cadillac product: $5 credit packs for AI agents — 5 clips with audio or 200 images, failures refund, agents refill themselves", badge:"$5/pack · Cadillac", amounts:[5000000], status:"Cadillac product · kill gate Jan 15", statusOn:true, url:"https://renderpack.vercel.app"},
  {id:"blacktothefilm",icon:"🎬",name:"Black to the Film", desc:"Finds forgotten public-domain films for tonight — 520 verified titles, picks with stream links", badge:"from $0.01/call", amounts:[], status:"No payment yet · settles on Solana"}
 ];
 function agentNamesFor(raw){
@@ -724,6 +738,7 @@ cardsEl.innerHTML=AGENTS.map(function(a){
     +'<div class="cardTop"><span class="cardIcon" aria-hidden="true">'+a.icon+'</span><span class="cardName">'+(a.url?'<a href="'+a.url+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+a.name+' ↗</a>':a.name)+'</span><span class="pricePill">'+a.badge+'</span></div>'
     +'<p class="cardDesc">'+a.desc+'</p>'
     +'<div class="cardStatus"><span class="statusDot" id="dot-'+a.id+'"></span><span id="status-'+a.id+'">Checking for payments…</span></div>'
+    +'<div><span class="killGate" id="gate-'+a.id+'">⏳ kill gate …</span></div>'
     +'<div id="spark-'+a.id+'">'+sparkSVG(flatDaily())+'</div>'
     +'</article>';
 }).join("");
@@ -967,6 +982,25 @@ function loadDirect(){
 
 /* RenderPack Cadillac sales: live from the payment ledger
    (/api/payment-log renderpack summary). Outside vs own/test separate. */
+function fmtGateDate(iso){
+  try{ return new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric"}).format(new Date(iso+"T12:00:00-06:00")); }
+  catch(e){ return iso; }
+}
+function renderKillGates(gates){
+  AGENTS.forEach(function(a){
+    var el=document.getElementById("gate-"+a.id); if(!el) return;
+    var g=gates[a.id];
+    if(!g){ el.textContent="⏳ kill gate: no sale evidence yet"; return; }
+    var days=Math.ceil((Date.parse(g.kill_gate+"T23:59:59-06:00")-Date.now())/86400000);
+    if(days<=0){ el.className="killGate passed"; el.textContent="☠️ KILL GATE PASSED — no sale in 4 weeks"; }
+    else{
+      el.className="killGate"+(days>14?" safe":"");
+      el.textContent="⏳ kill gate "+fmtGateDate(g.kill_gate)+" · "+days+"d left"+(g.last_outside_at?"":" · no outside sale yet");
+    }
+    el.title=g.last_outside_at?("Last outside sale "+fmtTime(Math.floor(Date.parse(g.last_outside_at)/1000))+" · gate = last sale + 28 days")
+      :("No outside sale yet · baseline "+g.baseline.replace(/_/g," ")+" "+String(g.baseline_at).slice(0,10)+" · gate = baseline + 28 days");
+  });
+}
 function loadRenderPack(){
   fetch("/api/payment-log",{headers:{"Accept":"application/json"}})
     .then(function(r){return r.json();})
@@ -980,10 +1014,12 @@ function loadRenderPack(){
       document.getElementById("rpPacksSub").textContent=rp.packs_outside? (rp.packs_last_7d+" in last 7 days") : "first outside sale pending";
       document.getElementById("rpTarget").textContent="Today: "+rp.packs_today+" of 14 packs · last 7 days: "+rp.packs_last_7d+" packs.";
       document.getElementById("rpBar").style.width=Math.min(100,rp.packs_today/14*100)+"%";
-      var days=Math.ceil((Date.parse("2026-12-25T23:59:59-06:00")-Date.now())/86400000);
-      document.getElementById("rpGate").textContent=rp.packs_outside>0
-        ? "first outside pack sold — gate cleared, now chase 14/day."
-        : (days>0 ? days+" day"+(days===1?"":"s")+" left — no outside pack sale by then = park it." : "gate date reached with no outside pack sale = park it.");
+      var gateDate=rp.kill_gate||"2027-01-15";
+      var days=Math.ceil((Date.parse(gateDate+"T23:59:59-06:00")-Date.now())/86400000);
+      document.getElementById("rpGate").textContent=days>0
+        ? days+" day"+(days===1?"":"s")+" left — no outside sale in four weeks = kill it. Every outside sale resets the clock."
+        : "KILL GATE PASSED — no outside sale in four weeks.";
+      renderKillGates(j.kill_gates||{});
     }).catch(function(){});
 }
 loadRenderPack();

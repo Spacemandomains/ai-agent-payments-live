@@ -96,6 +96,7 @@ async function handler(req, res) {
     // wallets are reported separately, never as outside sales.
     const OWN = [
       "0x9dd0bd354d4883b06b176bc7aadff861e91a93c6",
+      "0x570b41091399f04723b20e56a3fda8d77e8d9332", // FirstCall bootstrap wallet
       "0xc9c7b38c0942914fc8ea12063bc92dcd3b581670",
       "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
     ];
@@ -108,7 +109,7 @@ async function handler(req, res) {
     const rp = { packs_outside:0, premium_outside:0, revenue_outside:0,
       distinct_outside_payers:0, packs_today:0, packs_last_7d:0,
       own_packs:0, own_premium:0, own_revenue:0, last_outside_at:null,
-      target_packs_per_day:14, target_monthly_usd:2100, kill_gate:"2026-12-25" };
+      target_packs_per_day:14, target_monthly_usd:2100, kill_gate:"2027-01-15", launched:"2026-12-18" };
     const payers = new Set();
     for (const r of rpRows) {
       const own = OWN.includes(String(r.payer||"").toLowerCase());
@@ -121,9 +122,63 @@ async function handler(req, res) {
       rp.last_outside_at = r.created_at;
     }
     rp.distinct_outside_payers = payers.size;
+    // Four-week kill gate: resets to last outside sale + 28 days once sold.
+    if (rp.last_outside_at) {
+      rp.kill_gate = new Date(new Date(rp.last_outside_at).getTime() + 28*86400000).toISOString().slice(0,10);
+    }
     rp.revenue_outside = Math.round(rp.revenue_outside*100)/100;
     rp.own_revenue = Math.round(rp.own_revenue*100)/100;
-    return res.status(200).json({ ok: true, by_endpoint: rows, recent, renderpack: rp });
+    // Kill gates (Wilfred Dec 18, 2026): every agent must make an outside
+    // sale at least every four weeks. Gate = last outside sale + 28 days.
+    // Own/test/monitor/FirstCall-bootstrap money never resets the clock.
+    // Agents with no outside sale in the ledger: baseline is the earliest
+    // ledger evidence for that agent (ledger history starts mid-Dec 2026),
+    // unless a launch date is known (RenderPack, Black to the Film).
+    const AGENT_OF = (ep) => {
+      const [pre, route] = ep.split("/");
+      if (pre === "webreader") return route === "read-lite" ? "readlite" : route === "deal-verdict" ? "dealverdict" : "webreader";
+      if (pre === "crypto-intel") return ({
+        "token-verdict":"tokenverdict", "cleaner-search":"cleaner", "cleaner-contact":"cleaner",
+        "crypto-sentiment":"sentiment", "memecoin-radar":"memecoin", "token-price":"tokenprice",
+        "liquidations":"liquidations", "stock-quote":"stockquote",
+      })[route] || "cryptointel";
+      return ({
+        "hawaii-conditions":"hawaii", "nyc-conditions":"nyc",
+        "new-york-state-conditions":"nys", "california-conditions":"california",
+        "library":"library", "top-gun":"topgun", "agent-menu":"agentmenu",
+        "first-call":"firstcall", "verdictx":"verdictx",
+        "theaiwilf":"flightstatus", "renderpack":"renderpack",
+      })[pre] || null;
+    };
+    const LAUNCHED = { renderpack: "2026-12-18", blacktothefilm: "2026-12-16" };
+    const allRows = await sql`
+      SELECT endpoint, payer, created_at FROM payment_log ORDER BY created_at`;
+    const gates = {};
+    for (const r of allRows) {
+      const id = AGENT_OF(r.endpoint); if (!id) continue;
+      const g = gates[id] || (gates[id] = { last_outside_at: null, first_evidence_at: null, outside_payments: 0 });
+      if (!g.first_evidence_at) g.first_evidence_at = r.created_at;
+      if (!OWN.includes(String(r.payer || "").toLowerCase())) {
+        g.last_outside_at = r.created_at; g.outside_payments++;
+      }
+    }
+    const kill_gates = {};
+    for (const [id, g] of Object.entries(gates)) {
+      const base = g.last_outside_at || LAUNCHED[id] || g.first_evidence_at;
+      kill_gates[id] = {
+        last_outside_at: g.last_outside_at,
+        outside_payments: g.outside_payments,
+        baseline: g.last_outside_at ? "last_outside_sale" : (LAUNCHED[id] ? "launch" : "first_ledger_evidence"),
+        baseline_at: base,
+        kill_gate: new Date(new Date(base).getTime() + 28*86400000).toISOString().slice(0,10),
+      };
+    }
+    if (!kill_gates.blacktothefilm) {
+      kill_gates.blacktothefilm = { last_outside_at: null, outside_payments: 0,
+        baseline: "launch", baseline_at: LAUNCHED.blacktothefilm,
+        kill_gate: new Date(new Date(LAUNCHED.blacktothefilm).getTime() + 28*86400000).toISOString().slice(0,10) };
+    }
+    return res.status(200).json({ ok: true, by_endpoint: rows, recent, renderpack: rp, kill_gates });
   }
 
   return res.status(405).json({ ok: false });
