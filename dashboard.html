@@ -341,6 +341,24 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   .tag{font-size:1vmin;padding:.3vmin .6vw}
   .waiting{padding:1.6vmin}
   .credit{margin:0!important;font-size:1.25vmin!important;line-height:1.35}
+
+  /* Cadillac band room: reclaim broadcast space (Dec 18) */
+  .heroCounter p{display:none}
+  .tickerWrap{display:none}
+  .panel .psub{display:none}
+  #heroChart{height:8.5vmin!important}
+  #dailyBars{height:7.5vmin!important}
+  .cadStat .cv{font-size:1.85vmin}
+  .cadillac h3{font-size:2.2vmin}
+  .card{padding:.65vmin .7vw}
+  .cardName{font-size:1.35vmin}
+  .cardStatus{font-size:1.05vmin;margin-top:.35vmin}
+  .heroCard{padding:.6vmin .6vw}
+  .kpi{padding:.8vmin .9vw}
+  main{gap:.7vmin 1.2vw!important}
+  #heroChartNote{display:none}
+  .chartPanel .chartLegend{display:none}
+  .credit{font-size:1.15vmin!important}
   /* profile compact */
   .profile .intro,.profile>p[style*="font-size:13px"]{display:none}
   .liveRow{font-size:1.35vmin;margin:.8vmin 0 .3vmin}
@@ -365,7 +383,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   .dailyPanel{grid-column:1}.lbPanel{grid-column:2}
   .kpis{grid-template-columns:repeat(4,1fr)}
   .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .feed .payRow:nth-child(n+3){display:none}
+  .feed .payRow:nth-child(n+2){display:none}
 }
 /* ---------- horizontal 1920x1080 ---------- */
 @media (orientation:landscape) and (min-width:1200px) and (min-height:700px){
@@ -382,7 +400,12 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   .kpis{grid-column:1;grid-row:2;grid-template-columns:repeat(4,1fr)}
   .tickerWrap{grid-column:1;grid-row:3}
   .heroesSection{grid-column:1;grid-row:4}
-  .chartPanel{grid-column:1;grid-row:5;overflow:hidden}
+  /* Cadillac band takes the chart's horizontal-broadcast space;
+     chart remains in vertical broadcast + normal layout. */
+  .chartPanel{display:none}
+  .chartPanel #heroChart{height:6vmin!important}
+  .dailyPanel #dailyBars{height:6vmin!important}
+  .lbRow{padding:.35vmin 0}
   .dailyPanel{grid-column:2;grid-row:1}
   .lbPanel{grid-column:2;grid-row:2}
   .feedSection{grid-column:2;grid-row:3/span 3}
@@ -392,7 +415,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   #heroChart{height:12vmin}
   #dailyBars{height:9.5vmin}
   .cards{grid-template-columns:repeat(8,minmax(0,1fr))}
-  .feed .payRow:nth-child(n+6){display:none}
+  .feed .payRow:nth-child(n+4){display:none}
 }
 </style>
 </head>
