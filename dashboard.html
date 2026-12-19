@@ -147,12 +147,14 @@ button{min-height:44px}
 /* ---------- live feed ---------- */
 .feedSection{margin-top:40px}
 .feed{display:flex;flex-direction:column;gap:10px}
-.payRow{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px 18px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;min-width:0;width:100%}
-.payRow .pMain{font-size:16px;font-weight:700;flex:1 1 220px;min-width:0;overflow-wrap:break-word;line-height:1.4}
+.payRow{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:nowrap;min-width:0;width:100%}
+.payRow .pMain{font-size:16.5px;font-weight:800;color:var(--ink);flex:1 1 auto;min-width:0;line-height:1.4;display:flex;align-items:baseline;gap:.32em;white-space:nowrap}
+.payRow .pWho{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.payRow .pRest{white-space:nowrap;flex:none}
 .payRow .pMain .pAmt{font-weight:900}
-.payRow .pWhen{font-size:13px;color:var(--grey2);white-space:nowrap}
-.payRow .pTx{font-size:13px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;margin:-8px 0}
-.tag{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.payRow .pWhen{font-size:14px;color:var(--grey2);white-space:nowrap;flex:none}
+.payRow .pTx{font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 2px;margin:-8px 0}
+.tag{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap;flex:none}
 .tag-test{background:#eff6ff;color:#1d4ed8}
 .tag-monitor{background:#f5f3ff;color:#6d28d9}
 .tag-live{background:var(--green-bg);color:#166534}
@@ -185,10 +187,11 @@ button{min-height:44px}
   .pricePill{font-size:12.5px;padding:5px 10px}
   .spark{height:56px}
   .feedSection{margin-top:32px}
-  .payRow{padding:12px 14px}
-  .payRow .pMain{flex-basis:100%}
-  .payRow .pWhen{order:3}
-  .payRow .pTx{order:4;margin-left:auto}
+  .payRow{padding:13px 14px;gap:8px}
+  .payRow .pMain{font-size:13.5px}
+  .payRow .tag{font-size:10.5px;padding:5px 9px}
+  .payRow .pWhen{font-size:12px}
+  .payRow .pTx{font-size:12.5px}
   .secHead h2{font-size:16px}
   .waiting{padding:22px 16px}
 }
@@ -527,7 +530,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     </section>
 
     <p class="foot">
-      How to read this: the green chart on each card is that agent's daily payments ($) over the last 30 days; the big green chart is cumulative outside sales, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Test and monitoring payments are filtered out. Payments tagged <b>FirstCall</b> are purchases made by Wilfred's FirstCall agent — the agent that buys a new service's first call — shown under their own label. Data is scanned from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) by a cached server check shared by all visitors — no API key, nothing made up. Cards whose price is shared with other agents say so instead of claiming a payment. Times are Chicago time.
+      How to read this: the green chart on each card is that agent's daily payments ($) over the last 30 days; the big green chart is cumulative outside sales, read live from Base. Several agents share prices, so an amount is a hint to which agent was paid. Test and monitoring payments are filtered out. Data is scanned from public Base RPCs (<span class="mono">eth_call</span> + <span class="mono">eth_getLogs</span> on USDC <span class="mono">0x8335…2913</span>) by a cached server check shared by all visitors — no API key, nothing made up. Cards whose price is shared with other agents say so instead of claiming a payment. Times are Chicago time.
     </p>
     <section class="newsletterSection" aria-label="Newsletter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:28px 0 4px">
       <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px">📰 The Wilfred Lee Letter · Issue #4</div>
@@ -937,11 +940,8 @@ function loadDirect(){
     } else {
       feed.innerHTML=txs.slice(0,30).map(function(t){
         var isNew=!firstLoad && !seenHashes[t.hash];
-        var names=agentNamesFor(t.raw);
         var who=primaryName(t.raw);
-        var label = t.cls.kind==="firstcall" ? '<span class="tag tag-firstcall">FirstCall</span>' : '<span class="tag tag-live">Paid</span>';
-        var detail = names.length>1 ? ' <span style="color:var(--grey2);font-weight:500">('+names.join(" / ")+')</span>' : '';
-        return '<div class="payRow'+(isNew?" isNew":"")+'"><span class="pMain">💸 '+who+' just got paid <span class="pAmt">'+fmtAmt(t.amount)+'</span>'+detail+'</span>'+label
+        return '<div class="payRow'+(isNew?" isNew":"")+'"><span class="pMain"><span class="pWho">💸 '+who+'</span><span class="pRest">just got paid <span class="pAmt">'+fmtAmt(t.amount)+'</span></span></span><span class="tag tag-live">PAID</span>'
           +'<span class="pWhen" title="'+fmtTime(t.ts)+'">'+timeAgo(t.ts)+'</span>'
           +'<a class="pTx" href="https://basescan.org/tx/'+t.hash+'" target="_blank" rel="noopener">Basescan ↗</a></div>';
       }).join("");
