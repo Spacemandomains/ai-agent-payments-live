@@ -128,9 +128,6 @@ button{min-height:44px}
 .cardStatus span:last-child{min-width:0;overflow-wrap:break-word}
 .statusDot{width:7px;height:7px;border-radius:50%;background:#d4d4d4;flex:none;margin-top:5px}
 .statusDot.on{background:var(--green)}
-.killGate{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:2px 9px;line-height:1.35}
-.killGate.passed{color:#fff;background:#dc2626;border-color:#dc2626}
-.killGate.safe{color:#166534;background:#dcfce7;border-color:#86efac}
 .spark{margin-top:12px;width:100%;max-width:100%;height:64px;display:block}
 .spark .area{fill:var(--fill)}
 .spark .line{fill:none;stroke:#262626;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
@@ -317,8 +314,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   .cardStatus{font-size:1.15vmin;margin-top:.5vmin;min-height:0;line-height:1.3}
   .cardStatus span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .statusDot{margin-top:.45vmin}
-  .killGate{font-size:1vmin;margin-top:.4vmin;padding:.1vmin .7vmin;white-space:nowrap}
-  .card>div[id^="spark-"]{display:none}
+    .card>div[id^="spark-"]{display:none}
   .heroesSection{margin:0}
   .cadillac{grid-template-columns:minmax(0,1fr);gap:.5vmin;padding:1vmin 1.1vw;margin:0 0 .8vmin;border-radius:1.5vmin}
   .cadVideo,.cadDesc,.cadLinks{display:none}
@@ -420,12 +416,10 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
   #dailyBars{height:9.5vmin}
   .cards{grid-template-columns:repeat(8,minmax(0,1fr))}
   .feed .payRow:nth-child(n+4){display:none}
-  /* kill-gate badges room (Dec 18) */
   .card{padding:.5vmin .6vw}
   .cardName{font-size:1.25vmin}
   .cardStatus{font-size:.95vmin;margin-top:.25vmin}
-  .killGate{font-size:.9vmin;margin-top:.3vmin}
-  .heroCard{padding:.45vmin .55vw}
+    .heroCard{padding:.45vmin .55vw}
   .kpi{padding:.6vmin .8vw}
   .cadStat{padding:.4vmin .6vw}
   .cadMeta{font-size:1.05vmin}
@@ -443,7 +437,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     <p class="location"><span aria-hidden="true">📍</span> Houston, Texas</p>
     <p style="font-size:19px;font-weight:900;letter-spacing:-.02em;margin:2px 0 8px">I build selling agents.</p>
     <p class="intro">I built companies from zero. Now I build <b>AI agents that sell</b> — and get paid per call in <b>USDC on Base</b>. No signup, no invoices — they just get paid.</p>
-    <p class="intro" style="font-size:14.5px;color:var(--grey)"><b style="color:var(--ink)">52 agents</b> listed in discovery · <b style="color:var(--ink)">23 live</b> on this page · every payment below verified on-chain, live.</p>
+    <p class="intro" style="font-size:14.5px;color:var(--grey)"><b style="color:var(--ink)">52 agents</b> listed in discovery · <b style="color:var(--ink)">16 live</b> on this page · every payment below verified on-chain, live.</p>
     <div class="ctaRow" style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 4px">
       <a href="https://thesellingagent.vercel.app/products/selling-agent" target="_blank" rel="noopener" style="display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:13px 22px;border-radius:999px">Build my selling agent →</a>
       <a href="/newsletter.html" target="_blank" rel="noopener" style="display:inline-block;background:#fff;color:var(--ink);border:1.5px solid var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:12px 22px;border-radius:999px">Read the Letter</a>
@@ -466,11 +460,11 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
         <section class="heroCounter" aria-label="Outside endpoint sales counter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
       <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px">🧾 Outside sales · all time · built from zero</div>
       <div id="outsideCounter" style="font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1.05">$1.603</div>
-      <p style="color:var(--grey);margin:8px 0 0;font-size:14.5px;line-height:1.55">Started at $0. This is what outside buyers have actually paid my agents, per call — watch it grow every day. Outside FirstCall jobs count; my own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded. Counted from the Base chain, starting from the audited total on Dec 12, 2026.</p>
+      <p style="color:var(--grey);margin:8px 0 0;font-size:14.5px;line-height:1.55">Started at $0. This is what outside buyers have actually paid my agents, per call — counted live from the Base chain.</p>
     </section>
 
 
-    <section class="heroesSection" aria-label="The 5 heroes">
+    <section class="heroesSection" aria-label="The heroes">
       
       <article class="cadillac" aria-label="RenderPack, the Cadillac product">
         <video class="cadVideo" src="https://renderpack.vercel.app/demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Demo clip made by RenderPack"></video>
@@ -480,20 +474,15 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
           <span class="cadPrice">$5 pack = 200 credits</span>
           <p class="cadDesc">My agent made this clip using RenderPack. AI agents buy their own video + image credits: <b>5 clips with audio or 200 images</b> per pack, mix freely, failures refund automatically, agents refill themselves. Premium 10s clip $5 flat. Files kept 24 hours — we are not a storage product.</p>
           <div class="cadStats">
-            <div class="cadStat"><div class="cl">Packs sold · outside</div><div class="cv" id="rpPacks">0</div><div class="cs" id="rpPacksSub">first outside sale pending</div></div>
+            <div class="cadStat"><div class="cl">Packs sold · outside</div><div class="cv" id="rpPacks">0</div><div class="cs" id="rpPacksSub">outside buyers</div></div>
             <div class="cadStat"><div class="cl">Premium clips · outside</div><div class="cv" id="rpPremium">0</div><div class="cs">$5 flat · 10s 720p</div></div>
             <div class="cadStat"><div class="cl">Outside revenue</div><div class="cv" id="rpRevenue">$0.00</div><div class="cs" id="rpPayers">0 distinct outside payers</div></div>
-            <div class="cadStat"><div class="cl">Own test · separate</div><div class="cv" id="rpOwn">1 pack · $5</div><div class="cs">my money · never counts as a customer</div></div>
-          </div>
-          <div class="cadMeta"><b>Target: 14 packs/day = $2,100/mo floor.</b> <span id="rpTarget">Today: 0 of 14 packs.</span></div>
-          <div class="cadTrack"><div class="cadBar" id="rpBar"></div></div>
-          <p class="cadMeta">⏳ <b>Kill gate Jan 15, 2027</b> (four weeks from launch, resets with every outside sale): <span id="rpGate">no outside sale in four weeks = kill it.</span> Sales tracked live from the payment ledger, endpoint-attributed.</p>
+          </div></div>
           <p class="cadLinks"><a href="https://renderpack.vercel.app" target="_blank" rel="noopener">renderpack.vercel.app</a> · <a href="https://renderpack.vercel.app/skill.md" target="_blank" rel="noopener">Developer skill file</a> · <a href="https://renderpack.vercel.app/demo.mp4" target="_blank" rel="noopener">Demo clip</a></p>
         </div>
       </article>
-      <div class="secHead"><h2>⭐ The 5 Heroes</h2><span class="count">start here · pay per call, USDC on Base</span></div>
+      <div class="secHead"><h2>⭐ The Heroes</h2><span class="count">start here · pay per call, USDC on Base</span></div>
       <div class="heroGrid">
-        <div class="heroCard"><h3>⚖️ Token Verdict Bundle</h3><span class="heroPrice">$0.02/call</span><p class="heroDesc">Before any trade: safety + liquidity + sentiment + news in one call → grade, score, top risks.</p><p class="heroEndpoint">POST crypto-intel-agent.vercel.app/api/token-verdict</p></div>
         <div class="heroCard"><h3>👀 Watchlist Scan</h3><span class="heroPrice">$0.10/call</span><p class="heroDesc">Watching a list? Scan up to 10 tokens in one call → ranked verdicts for the whole watchlist.</p><p class="heroEndpoint">POST crypto-intel-agent.vercel.app/api/watchlist-scan</p></div>
         <div class="heroCard"><h3>⚡ Web Read</h3><span class="heroPrice">$0.005/call</span><p class="heroDesc">Any URL → clean, LLM-ready Markdown. The default read layer for research agents.</p><p class="heroEndpoint">POST x402-web-reader.vercel.app/api/read-lite</p></div>
         <div class="heroCard"><h3>🔎 Research Bundle</h3><span class="heroPrice">$0.01/call</span><p class="heroDesc">One question → search + read the top sources → sourced brief, one call, no API keys.</p><p class="heroEndpoint">POST x402-web-reader.vercel.app/api/research-bundle</p></div>
@@ -504,7 +493,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     </section>
 
     <div class="kpis" id="kpis">
-      <div class="kpi"><div class="kl">Outside sales</div><div class="kv" id="kpiSales">$1.603</div><div class="ks">all time, audited baseline + live</div></div>
+      <div class="kpi"><div class="kl">Outside sales</div><div class="kv" id="kpiSales">$1.603</div><div class="ks">all time · live from Base</div></div>
       <div class="kpi"><div class="kl">Paying wallets</div><div class="kv" id="kpiWallets">—</div><div class="ks">outside, last 30 days</div></div>
       <div class="kpi"><div class="kl">Bazaar listings</div><div class="kv">52</div><div class="ks">agents live in discovery</div></div>
       <div class="kpi"><div class="kl">Paid calls today</div><div class="kv" id="kpiToday">—</div><div class="ks">outside buyers, Houston day</div></div>
@@ -519,14 +508,14 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
       </div>
       <div class="chartLegend"><span style="color:#16a34a"><span class="sw" style="background:#16a34a"></span>Outside sales, cumulative ($)</span></div>
       <div id="heroChart"><p style="color:var(--grey)">Loading live chart from Base…</p></div>
-      <p id="heroChartNote" style="color:var(--grey);margin:6px 0 0;font-size:13.5px;line-height:1.55">Outside buyers only. My own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance.</p>
+      <p id="heroChartNote" style="color:var(--grey);margin:6px 0 0;font-size:13.5px;line-height:1.55">Outside buyers only, verified on-chain.</p>
     </section>
 
     <section class="panel dailyPanel" aria-label="Daily outside revenue"><h3>Daily outside revenue</h3><p class="psub">Last 30 days · today highlighted · outside buyers only</p><div id="dailyBars"><p style="color:var(--grey)">Loading…</p></div></section>
     <section class="panel lbPanel" aria-label="Agent leaderboard"><h3>Today's top agents</h3><p class="psub">The four agents with the most outside payments today (Central Time), ranked by payment count — highest is #1. Resets daily at midnight CT.</p><div id="leaderboard"><p style="color:var(--grey)">Loading…</p></div></section>
 
     <section class="agentsSection" aria-label="My AI agents">
-      <div class="secHead"><h2>Supporting Tools</h2><span class="count">23 live · full roster</span></div>
+      <div class="secHead"><h2>Supporting Tools</h2><span class="count">16 live</span></div>
       <div class="cards" id="cards"></div>
     </section>
 
@@ -550,10 +539,10 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     <section class="devSection" aria-label="For developers" style="background:#111827;border-radius:18px;padding:22px 24px;margin:28px 0 4px"><div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px">🛠️ For Developers</div><div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:6px">Build these into your agent</div><p style="color:#9ca3af;margin:0 0 14px;font-size:14.5px">Every service below is pay-per-call in USDC on Base via x402 — no API key, no account, no signup. Your agent pays, the answer comes back. Send a request, get a 402 with the price, pay, resend.</p><pre style="background:#0b1220;color:#a7f3d0;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.6;overflow-x:auto;margin:0 0 14px"><code># Pay-per-call, no API key. First call returns HTTP 402
 # with x402 payment instructions — your agent pays in
 # USDC on Base and retries. That's the whole integration.
-curl -X POST https://x402-web-reader.vercel.app/api/read \
+curl -X POST https://x402-web-reader.vercel.app/api/read-lite \
   -H "Content-Type: application/json" \
   -d '{"url":"https://example.com"}'
-# → clean Markdown back. $0.005 per call.</code></pre><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">WebReader</b> — POST x402-web-reader.vercel.app/api/read — $0.005 · {url} → Markdown · /api/research — $0.50</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Read Lite</b> — POST x402-web-reader.vercel.app/api/read-lite — $0.005 · {url}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">CryptoIntel</b> — POST crypto-intel-agent.vercel.app/api/crypto-search — $0.005 · /api/crypto-news — $0.002 · /api/crypto-research — $0.50</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Token Verdict</b> — POST crypto-intel-agent.vercel.app/api/token-verdict — $0.02 · {token}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Cleaner Contacts</b> — POST crypto-intel-agent.vercel.app/api/cleaner-search — $0.01 · {city or zip} · /api/cleaner-contact — $0.05</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Hawaii Conditions</b> — MCP hawaii-conditions.vercel.app/api/mcp (20 tools) · GET /gpt/weather, /gpt/surf — $0.01 · /gpt/briefing — $0.10</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Library</b> — MCP librarymcp.vercel.app/api/mcp · POST /api/find + /api/inspect — $0.01 · /openapi.json · /llms.txt</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Top Gun</b> — MCP top-gun-mcp-server.vercel.app/api/mcp · quick check $0.01 · audit $0.50 · deep audit $1.50 · /api/openapi.json</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Deal Verdict</b> — POST x402-web-reader.vercel.app/api/deal-verdict — $0.01 · {deal}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Agent Menu</b> — POST agent-menu.vercel.app/api/restaurant-search — $0.01 · {query, location}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">VerdictX Console</b> — POST verdictxconsole.vercel.app/api/token-verdict — $0.02 · {address} → grade + card · Quests: GET verdictxconsole.vercel.app/api/quests · POST verdictxconsole.vercel.app/api/quests/claim · Dollar Run 20 calls = $1.00</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0;overflow-wrap:anywhere"><b style="color:#fff">RenderPack 👑 Cadillac</b> — POST renderpack.vercel.app/v1/credits/purchase — $5 = 200 credits (clip 40, image 1) · POST /v1/premium/clip — $5 · skill: renderpack.vercel.app/skill.md</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0;overflow-wrap:anywhere"><b style="color:#fff">Also live in Bazaar discovery</b> — Crypto Sentiment $0.01 · Memecoin Radar $0.025 · Liquidations $0.003 · Token Price $0.002 · Stock Quote $0.002 · AI Wilf — Flight Status $0.005 (theaiwilf.vercel.app/api/flight-status) · FirstCall $0.25/job</p></section>
+# → clean Markdown back. $0.005 per call.</code></pre><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Read Lite</b> — POST x402-web-reader.vercel.app/api/read-lite — $0.005 · {url}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Cleaner Contacts</b> — POST crypto-intel-agent.vercel.app/api/cleaner-search — $0.01 · {city or zip} · /api/cleaner-contact — $0.05</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Library</b> — MCP librarymcp.vercel.app/api/mcp · POST /api/find + /api/inspect — $0.01 · /openapi.json · /llms.txt</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Top Gun</b> — MCP top-gun-mcp-server.vercel.app/api/mcp · quick check $0.01 · audit $0.50 · deep audit $1.50 · /api/openapi.json</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Deal Verdict</b> — POST x402-web-reader.vercel.app/api/deal-verdict — $0.01 · {deal}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">Agent Menu</b> — POST agent-menu.vercel.app/api/restaurant-search — $0.01 · {query, location}</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0 0 7px;overflow-wrap:anywhere"><b style="color:#fff">VerdictX Console</b> — POST verdictxconsole.vercel.app/api/token-verdict — $0.02 · {address} → grade + card · Quests: GET verdictxconsole.vercel.app/api/quests · POST verdictxconsole.vercel.app/api/quests/claim · Dollar Run 20 calls = $1.00</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0;overflow-wrap:anywhere"><b style="color:#fff">RenderPack 👑 Cadillac</b> — POST renderpack.vercel.app/v1/credits/purchase — $5 = 200 credits (clip 40, image 1) · POST /v1/premium/clip — $5 · skill: renderpack.vercel.app/skill.md</p><p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.5;color:#e5e7eb;margin:0;overflow-wrap:anywhere"><b style="color:#fff">Also live in Bazaar discovery</b> — Crypto Sentiment $0.01 · Memecoin Radar $0.025 · Liquidations $0.003 · Token Price $0.002 · Stock Quote $0.002 · AI Wilf — Flight Status $0.005 (theaiwilf.vercel.app/api/flight-status) · FirstCall $0.25/job</p></section>
 
     <p class="credit" style="text-align:center;color:var(--grey2);font-size:13px;margin:26px 0 6px"><b style="color:var(--ink)">Wilfred Lee</b> · Houston, Texas · I built companies from zero.<br>Sponsored by <a href="https://backtothedomain.store/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">Back to the Domain</a></p>
   </main>
@@ -591,15 +580,8 @@ function classify(addr){ return KNOWN[addr.toLowerCase()]||{kind:"live",label:"P
 
 /* amounts are raw USDC units (6 decimals) */
 var AGENTS=[
- {id:"webreader", icon:"🌐", name:"WebReader",        desc:"Reads any web page for other agents",            badge:"from $0.005/call",amounts:[1000,2000,5000,20000,500000]},
  {id:"readlite",  icon:"⚡", name:"Read Lite",         desc:"The fast, cheap way to read a page",             badge:"$0.005/call",    amounts:[1000,2000,5000]},
- {id:"cryptointel",icon:"📊", name:"CryptoIntel",      desc:"Crypto search, news and research",               badge:"from $0.002/call",amounts:[1000,2000,5000,10000,20000,500000]},
- {id:"tokenverdict",icon:"⚖️", name:"Token Verdict",   desc:"One token, one clear verdict",                   badge:"$0.02/call",     amounts:[20000]},
  {id:"cleaner",   icon:"🧹", name:"Cleaner Contacts",  desc:"Finds Airbnb cleaners for hosts and agents",     badge:"from $0.01/call",amounts:[10000,50000]},
- {id:"hawaii",    icon:"🌺", name:"Hawaii Conditions", desc:"Weather, surf, trails and volcano — live",       badge:"from $0.01/call",amounts:[10000,20000,50000,100000]},
- {id:"nyc",       icon:"🗽", name:"NYC Conditions", desc:"Borough weather, surf, safety and eats — live",       badge:"from $0.01/call",amounts:[10000,20000,50000,100000]},
- {id:"nys",       icon:"🏔️", name:"New York State Conditions", desc:"Regional weather, surf, trails and eats — live", badge:"from $0.01/call",amounts:[10000,20000,50000,100000]},
- {id:"california",icon:"🌴", name:"California Conditions", desc:"Weather, surf, wildfire and trails — live",    badge:"from $0.01/call",amounts:[10000,20000,50000,100000]},
  {id:"library",   icon:"📚", name:"Library",           desc:"Finds and inspects library resources",           badge:"$0.01/call",     amounts:[10000]},
  {id:"topgun",    icon:"🎯", name:"Top Gun",           desc:"Quick checks and full audits",                   badge:"from $0.01/call",amounts:[10000,100000,500000,1500000]},
  {id:"dealverdict",icon:"🔍", name:"Deal Verdict",     desc:"Scores a deal in one call",                      badge:"$0.01/call",     amounts:[10000]},
@@ -612,7 +594,7 @@ var AGENTS=[
  {id:"stockquote",icon:"📈", name:"Stock Quote",       desc:"Live stock quotes, batch up to 10 tickers",                 badge:"$0.002/call", amounts:[2000]},
  {id:"flightstatus",icon:"✈️",name:"AI Wilf — Flight Status", desc:"Live flight status by flight number · #1 in Bazaar for “flight status tracker”", badge:"$0.005/call", amounts:[5000]},
  {id:"verdictx",icon:"🏆",name:"VerdictX Console", desc:"Token verdicts with grades + shareable cards — plus quests chaining the heroes: Dollar Run, 20 calls for $1.00", badge:"$0.02/call · quests", amounts:[], status:"Quests live · Founding badge · Dollar Run $1.00/20", statusOn:true, url:"https://verdictxconsole.vercel.app/quests"},
- {id:"renderpack",icon:"🎬",name:"RenderPack 👑", desc:"Cadillac product: $5 credit packs for AI agents — 5 clips with audio or 200 images, failures refund, agents refill themselves", badge:"$5/pack · Cadillac", amounts:[5000000], status:"Cadillac product · kill gate Jan 15", statusOn:true, url:"https://renderpack.vercel.app"},
+ {id:"renderpack",icon:"🎬",name:"RenderPack 👑", desc:"Cadillac product: $5 credit packs for AI agents — 5 clips with audio or 200 images, failures refund, agents refill themselves", badge:"$5/pack · Cadillac", amounts:[5000000], status:"Cadillac product", statusOn:true, url:"https://renderpack.vercel.app"},
  {id:"blacktothefilm",icon:"🎬",name:"Black to the Film", desc:"Finds forgotten public-domain films for tonight — 520 verified titles, picks with stream links", badge:"from $0.01/call", amounts:[], status:"No payment yet · settles on Solana"}
 ];
 function agentNamesFor(raw){
@@ -628,7 +610,7 @@ function primaryName(raw){
    Attribute each outside payment to the agent confirmed (payment log)
    as selling at that price. Amounts with no confirmed seller stay
    unattributed rather than being guessed onto an agent. */
-var LB_ATTRIBUTION={1000:"cryptointel",2000:"tokenprice",3000:"liquidations",10000:"topgun",20000:"cryptointel",25000:"memecoin",100000:"topgun",250000:"firstcall",500000:"cryptointel",5000000:"renderpack"}; /* 5000 unattributed: CryptoIntel search and Flight Status share it */
+var LB_ATTRIBUTION={2000:"tokenprice",3000:"liquidations",10000:"topgun",25000:"memecoin",100000:"topgun",250000:"firstcall",5000000:"renderpack"};
 function renderLeaderboard(stats){
   /* Wilfred Dec 14: only top 4, by today's payment count, highest = #1. */
   var rows=AGENTS.map(function(a){var s=stats[a.id]||{};return {name:a.name,icon:a.icon,count:s.count||0,rev:s.rev||0};})
@@ -738,7 +720,6 @@ cardsEl.innerHTML=AGENTS.map(function(a){
     +'<div class="cardTop"><span class="cardIcon" aria-hidden="true">'+a.icon+'</span><span class="cardName">'+(a.url?'<a href="'+a.url+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+a.name+' ↗</a>':a.name)+'</span><span class="pricePill">'+a.badge+'</span></div>'
     +'<p class="cardDesc">'+a.desc+'</p>'
     +'<div class="cardStatus"><span class="statusDot" id="dot-'+a.id+'"></span><span id="status-'+a.id+'">Checking for payments…</span></div>'
-    +'<div><span class="killGate" id="gate-'+a.id+'">⏳ kill gate …</span></div>'
     +'<div id="spark-'+a.id+'">'+sparkSVG(flatDaily())+'</div>'
     +'</article>';
 }).join("");
@@ -889,7 +870,7 @@ function loadDirect(){
     var total=0; txs.forEach(function(t){ total+=t.amount; });
     (document.getElementById("heroTotal")||{}).textContent=fmt$(total);
     (document.getElementById("heroCount")||{}).textContent=txs.length+" payment"+(txs.length===1?"":"s")+" received in the last 30 days";
-    document.getElementById("wSub").textContent="outside sales, all time (own FirstCall bootstrap + verifiers excluded)";
+    document.getElementById("wSub").textContent="outside sales, all time";
     document.getElementById("liveText").textContent="LIVE — updating every 2 minutes";
     (document.getElementById("scanNote")||{}).textContent="Live from Base · block "+ctx.head.toLocaleString();
     document.getElementById("lastUpdated").textContent="Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(apiScannedAt?new Date(apiScannedAt):new Date())+" CT";
@@ -935,7 +916,7 @@ function loadDirect(){
     var hc=document.getElementById("heroChart");
     hc.innerHTML=dualChartSVG(cumS,cumC,{xLabels:[[0,fmtDay(29)],[10,fmtDay(19)],[20,fmtDay(9)],[29,fmtDay(0)+" · now"]]});
     hc.classList.remove("chartFlash"); void hc.offsetWidth; hc.classList.add("chartFlash");
-    document.getElementById("heroChartNote").textContent="Outside buyers only: "+fmt$(counter)+" cumulative outside sales · "+runC+" outside paid calls in the last 30 days. My own FirstCall bootstrap purchases, test wallets and monitor/verifier payments are excluded — never blended into a balance. Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT.";
+    document.getElementById("heroChartNote").textContent="Outside buyers only: "+fmt$(counter)+" cumulative outside sales · "+runC+" outside paid calls in the last 30 days. Verified on-chain. Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(new Date())+" CT.";
 
     /* KPI strip, daily bars, leaderboard, ticker */
     var wallets={},todayCalls=0,lbStats={},todayKey=ctDayKey(nowTs);
@@ -980,27 +961,7 @@ function loadDirect(){
   }).then(function(){ loading=false; });
 }
 
-/* RenderPack Cadillac sales: live from the payment ledger
-   (/api/payment-log renderpack summary). Outside vs own/test separate. */
-function fmtGateDate(iso){
-  try{ return new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric"}).format(new Date(iso+"T12:00:00-06:00")); }
-  catch(e){ return iso; }
-}
-function renderKillGates(gates){
-  AGENTS.forEach(function(a){
-    var el=document.getElementById("gate-"+a.id); if(!el) return;
-    var g=gates[a.id];
-    if(!g){ el.textContent="⏳ kill gate: no sale evidence yet"; return; }
-    var days=Math.ceil((Date.parse(g.kill_gate+"T23:59:59-06:00")-Date.now())/86400000);
-    if(days<=0){ el.className="killGate passed"; el.textContent="☠️ KILL GATE PASSED — no sale in 4 weeks"; }
-    else{
-      el.className="killGate"+(days>14?" safe":"");
-      el.textContent="⏳ kill gate "+fmtGateDate(g.kill_gate)+" · "+days+"d left"+(g.last_outside_at?"":" · no outside sale yet");
-    }
-    el.title=g.last_outside_at?("Last outside sale "+fmtTime(Math.floor(Date.parse(g.last_outside_at)/1000))+" · gate = last sale + 28 days")
-      :("No outside sale yet · baseline "+g.baseline.replace(/_/g," ")+" "+String(g.baseline_at).slice(0,10)+" · gate = baseline + 28 days");
-  });
-}
+/* RenderPack sales: live from the payment ledger. */
 function loadRenderPack(){
   fetch("/api/payment-log",{headers:{"Accept":"application/json"}})
     .then(function(r){return r.json();})
@@ -1010,16 +971,7 @@ function loadRenderPack(){
       document.getElementById("rpPremium").textContent=rp.premium_outside;
       document.getElementById("rpRevenue").textContent="$"+Number(rp.revenue_outside||0).toFixed(2);
       document.getElementById("rpPayers").textContent=rp.distinct_outside_payers+" distinct outside payer"+(rp.distinct_outside_payers===1?"":"s");
-      document.getElementById("rpOwn").textContent=rp.own_packs+" pack"+(rp.own_packs===1?"":"s")+" · $"+Number(rp.own_revenue||0).toFixed(0);
-      document.getElementById("rpPacksSub").textContent=rp.packs_outside? (rp.packs_last_7d+" in last 7 days") : "first outside sale pending";
-      document.getElementById("rpTarget").textContent="Today: "+rp.packs_today+" of 14 packs · last 7 days: "+rp.packs_last_7d+" packs.";
-      document.getElementById("rpBar").style.width=Math.min(100,rp.packs_today/14*100)+"%";
-      var gateDate=rp.kill_gate||"2027-01-15";
-      var days=Math.ceil((Date.parse(gateDate+"T23:59:59-06:00")-Date.now())/86400000);
-      document.getElementById("rpGate").textContent=days>0
-        ? days+" day"+(days===1?"":"s")+" left — no outside sale in four weeks = kill it. Every outside sale resets the clock."
-        : "KILL GATE PASSED — no outside sale in four weeks.";
-      renderKillGates(j.kill_gates||{});
+      document.getElementById("rpPacksSub").textContent=rp.packs_outside? (rp.packs_last_7d+" in last 7 days") : "outside buyers";
     }).catch(function(){});
 }
 loadRenderPack();
