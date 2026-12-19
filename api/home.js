@@ -1,7 +1,7 @@
 // Server-rendered homepage shell for wilfredleeagentslive.vercel.app.
 //
 // Why (Wilfred, Dec 16, 2026): the static page hardcoded the Dec 12
-// audited baseline ($0.275) and the client then counted up through
+// audited baseline ($0.275 at the time) and the client counted up through
 // partial segment renders ($0.297 -> ... -> real total) on every load.
 // First paint must show the real last-known total, never a low
 // placeholder. So "/" rewrites here: this function computes the
@@ -21,12 +21,12 @@
 const fs = require("fs");
 const path = require("path");
 
-const BASELINE_USD = 0.275;
-const BASELINE_TS = 1797065220; // 2026-12-12 08:47 UTC audit
+const BASELINE_USD = 2.206;
+const BASELINE_TS = 1797681900; // 2026-12-19 12:05 UTC, last counted payment; rolled by Dec 19 audit (was $0.275 @ 2026-12-12, +$1.931 / 68 outside price-matched payments)
 // Static fallback if segment computation ever fails cold: last verified
-// total (Dec 16, 2026, computed from all 30 segments). Never the
-// $0.275 baseline — that was the bug.
-const FALLBACK_USD = 1.603;
+// total (Dec 19, 2026 audit, computed from all 30 segments). Never a
+// stale low baseline — that was the bug.
+const FALLBACK_USD = 2.206;
 // Explicit counter price set (raw USDC units) — MUST match PRICE_SET
 // in dashboard.html. Not derived from displayed agent cards: removing
 // a card (Token Verdict $0.02, Dec 19) must not erase its past outside
