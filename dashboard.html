@@ -888,7 +888,15 @@ function loadDirect(){
        rolls the baseline forward every few days so payments never
        age out of the window and drop the counter. */
     var BASELINE_USD=0.275, BASELINE_TS=1797065220; /* 2026-12-12 08:47 UTC audited outside endpoint sales; outside FirstCall jobs (Dec 14) add live after this. Rolled forward by scheduled audit before they age out of the 30-day window. */
-    var PRICE_SET={}; AGENTS.forEach(function(a){ a.amounts.forEach(function(x){ PRICE_SET[x]=true; }); }); /* FirstCall $0.25 jobs paid by outside buyers count as sales (Wilfred, Dec 15, 2026); Wilfred's own FirstCall bootstrap wallet is excluded by classify() */
+    /* Explicit counter price set — MUST match PRICE_SET in api/home.js.
+       NOT derived from AGENTS cards: removing a card from display
+       (Token Verdict $0.02, Dec 19) must not erase its past outside
+       sales from the counter — that derivation made first paint
+       $2.206 (server) drop to $1.986 (client) on refresh. Includes
+       RenderPack $5 packs. FirstCall $0.25 jobs paid by outside
+       buyers count as sales (Wilfred, Dec 15, 2026); Wilfred's own
+       FirstCall bootstrap wallet is excluded by classify(). */
+    var PRICE_SET={1000:1,2000:1,3000:1,5000:1,10000:1,20000:1,25000:1,50000:1,100000:1,250000:1,500000:1,1500000:1,5000000:1};
     var counter=BASELINE_USD;
     txs.forEach(function(t){
       if(t.cls.kind==="live" && PRICE_SET[t.raw] && t.ts>BASELINE_TS) counter+=t.amount;

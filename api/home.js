@@ -27,10 +27,14 @@ const BASELINE_TS = 1797065220; // 2026-12-12 08:47 UTC audit
 // total (Dec 16, 2026, computed from all 30 segments). Never the
 // $0.275 baseline — that was the bug.
 const FALLBACK_USD = 1.603;
-// Union of AGENTS[].amounts in dashboard.html (raw USDC units).
+// Explicit counter price set (raw USDC units) — MUST match PRICE_SET
+// in dashboard.html. Not derived from displayed agent cards: removing
+// a card (Token Verdict $0.02, Dec 19) must not erase its past outside
+// sales. Includes RenderPack $5 packs (5000000), which the client
+// already counted — without it first paint would lag a pack sale.
 const PRICE_SET = new Set([
   1000, 2000, 3000, 5000, 10000, 20000, 25000, 50000, 100000, 250000,
-  500000, 1500000,
+  500000, 1500000, 5000000,
 ]);
 const EXCLUDED = new Set([
   "0x570b41091399f04723b20e56a3fda8d77e8d9332", // own FirstCall bootstrap
