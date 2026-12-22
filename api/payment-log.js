@@ -15,7 +15,7 @@ const KNOWN_AGENT_PREFIXES = [
   "webreader", "crypto-intel", "library", "verdictx",
   "hawaii-conditions", "nyc-conditions", "new-york-state-conditions",
   "california-conditions", "agent-menu", "cleaner-contacts", "first-call",
-  "instagram-mcp", "top-gun", "mcp-registry-search", "theaiwilf", "renderpack",
+  "instagram-mcp", "top-gun", "mcp-registry-search", "theaiwilf", "renderpack", "worldweather",
 ];
 const ENDPOINT_RE = new RegExp(
   `^(${KNOWN_AGENT_PREFIXES.join("|")})/[a-z0-9][a-z0-9_-]{0,60}$`,
@@ -147,10 +147,10 @@ async function handler(req, res) {
         "new-york-state-conditions":"nys", "california-conditions":"california",
         "library":"library", "top-gun":"topgun", "agent-menu":"agentmenu",
         "first-call":"firstcall", "verdictx":"verdictx",
-        "theaiwilf":"flightstatus", "renderpack":"renderpack",
+        "theaiwilf":"flightstatus", "renderpack":"renderpack", "worldweather":"worldweather",
       })[pre] || null;
     };
-    const LAUNCHED = { renderpack: "2026-12-18", blacktothefilm: "2026-12-16" };
+    const LAUNCHED = { renderpack: "2026-12-18", blacktothefilm: "2026-12-16", worldweather: "2026-12-22" };
     const allRows = await sql`
       SELECT endpoint, payer, created_at FROM payment_log ORDER BY created_at`;
     const gates = {};
@@ -172,6 +172,11 @@ async function handler(req, res) {
         baseline_at: base,
         kill_gate: new Date(new Date(base).getTime() + 28*86400000).toISOString().slice(0,10),
       };
+    }
+    if (!kill_gates.worldweather) {
+      kill_gates.worldweather = { last_outside_at: null, outside_payments: 0,
+        baseline: "launch", baseline_at: LAUNCHED.worldweather,
+        kill_gate: new Date(new Date(LAUNCHED.worldweather).getTime() + 28*86400000).toISOString().slice(0,10) };
     }
     if (!kill_gates.blacktothefilm) {
       kill_gates.blacktothefilm = { last_outside_at: null, outside_payments: 0,
