@@ -21,12 +21,12 @@
 const fs = require("fs");
 const path = require("path");
 
-const BASELINE_USD = 2.206;
-const BASELINE_TS = 1797681900; // 2026-12-19 12:05 UTC, last counted payment; rolled by Dec 19 audit (was $0.275 @ 2026-12-12, +$1.931 / 68 outside price-matched payments)
+const BASELINE_USD = 2.513;
+const BASELINE_TS = 1798039155; // 2026-12-23 15:19 UTC audit scan head; rolled by Dec 23 audit (was $2.206 @ 2026-12-19, +$0.307 / 31 outside price-matched payments)
 // Static fallback if segment computation ever fails cold: last verified
-// total (Dec 19, 2026 audit, computed from all 30 segments). Never a
+// total (Dec 23, 2026 audit, chain-scanned and matched live counter). Never a
 // stale low baseline — that was the bug.
-const FALLBACK_USD = 2.206;
+const FALLBACK_USD = 2.513;
 // Explicit counter price set (raw USDC units) — MUST match PRICE_SET
 // in dashboard.html. Not derived from displayed agent cards: removing
 // a card (Token Verdict $0.02, Dec 19) must not erase its past outside
