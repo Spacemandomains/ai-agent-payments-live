@@ -461,7 +461,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
 
         <section class="heroCounter" aria-label="Outside endpoint sales counter" style="background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 28px">
       <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey2);margin-bottom:6px">🧾 Outside sales · all time · built from zero</div>
-      <div id="outsideCounter" style="font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1.05">$2.546</div>
+      <div id="outsideCounter" style="font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1.05">$2.762</div>
       <p style="color:var(--grey);margin:8px 0 0;font-size:14.5px;line-height:1.55">Started at $0. This is what outside buyers have actually paid my agents, per call — counted live from the Base chain.</p>
     </section>
 
@@ -495,7 +495,7 @@ html[data-hatch-size="small"] .wcard .wb{font-size:23px}
     </section>
 
     <div class="kpis" id="kpis">
-      <div class="kpi"><div class="kl">Outside sales</div><div class="kv" id="kpiSales">$2.546</div><div class="ks">all time · live from Base</div></div>
+      <div class="kpi"><div class="kl">Outside sales</div><div class="kv" id="kpiSales">$2.762</div><div class="ks">all time · live from Base</div></div>
       <div class="kpi"><div class="kl">Paying wallets</div><div class="kv" id="kpiWallets">—</div><div class="ks">outside, last 30 days</div></div>
       <div class="kpi"><div class="kl">Bazaar listings</div><div class="kv">52</div><div class="ks">agents live in discovery</div></div>
       <div class="kpi"><div class="kl">Paid calls today</div><div class="kv" id="kpiToday">—</div><div class="ks">outside buyers</div></div>
@@ -550,7 +550,7 @@ curl -X POST https://x402-web-reader.vercel.app/api/read-lite \
   </main>
 </div>
 
-<section id="widget"><div class="wcard"><div class="wl">Wilfred's agents · USDC on Base</div><div class="wb" id="wBalance">$2.546</div><div class="ws" id="wSub">Loading live balance…</div></div></section>
+<section id="widget"><div class="wcard"><div class="wl">Wilfred's agents · USDC on Base</div><div class="wb" id="wBalance">$2.762</div><div class="ws" id="wSub">Loading live balance…</div></div></section>
 <script>window.__paintCounter();</script>
 
 <script>
@@ -879,19 +879,19 @@ function loadDirect(){
     document.getElementById("lastUpdated").textContent="Last updated "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).format(apiScannedAt?new Date(apiScannedAt):new Date())+" CT";
 
 
-    /* Outside sales counter: audited baseline $2.546 rolled forward
-       Dec 27, 2026 (was $2.513 as of Dec 23; +$0.033 from 5 outside
+    /* Outside sales counter: audited baseline $2.762 rolled forward
+       Dec 31, 2026 (was $2.546 as of Dec 27; +$0.216 from 35 outside
        price-matched payments after it), plus every
        price-matched outside payment after BASELINE_TS still inside
        the 30-day scan window. BASELINE_TS is the audit scan head
-       timestamp (Dec 27 15:22 UTC; last counted payment Dec 27
-       15:20 UTC), so nothing double-counts and later payments add
+       timestamp (Dec 31 15:21 UTC; last counted payment Dec 31
+       14:06 UTC), so nothing double-counts and later payments add
        live. Excludes Wilfred's
        own FirstCall bootstrap, test and monitor/verifier wallets,
        his own $5 RenderPack test pack, and his own $6.93 Bazaar
        funding transfer. A scheduled audit rolls the baseline forward
        every few days so payments never age out and drop the counter. */
-    var BASELINE_USD=2.546, BASELINE_TS=1798384922; /* 2026-12-27 15:22 UTC audit scan head; baseline rolled by Dec 27 scheduled audit. */
+    var BASELINE_USD=2.762, BASELINE_TS=1798730507; /* 2026-12-31 15:21 UTC audit scan head; baseline rolled by Dec 31 scheduled audit. */
     /* Explicit counter price set — MUST match PRICE_SET in api/home.js.
        NOT derived from AGENTS cards: removing a card from display
        (Token Verdict $0.02, Dec 19) must not erase its past outside
